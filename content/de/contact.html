@@ -23,73 +23,58 @@
   "cta": null
 }
 -->
-    <section class="page-hero">
-      <div class="container page-hero__inner">
-        <!--breadcrumbs-->
-        <h1>Technische Anfrage stellen</h1>
-        <p class="lead">Beschreiben Sie Anlage und Problem. Ein Techniker prüft Ihre Angaben und meldet sich mit einer ersten Einschätzung und dem empfohlenen nächsten Schritt.</p>
+    <section class="contact-hero" id="anfrage">
+      <div class="contact-hero__bg" aria-hidden="true">
+        <img src="/assets/images/process-initial-contact.jpg" alt="" width="1024" height="683" fetchpriority="high" decoding="async">
       </div>
-    </section>
+      <div class="container contact-hero__inner">
+        <div class="contact-hero__text">
+          <!--breadcrumbs-->
+          <h1>Technische <span class="hl">Anfrage stellen</span></h1>
+          <p class="lead">Beschreiben Sie Anlage und Fehlerbild. Ein Techniker prüft Ihre Angaben und meldet sich mit einer ersten Einschätzung und dem empfohlenen nächsten Schritt.</p>
+          <ul class="contact-hero__direct" role="list">
+            <li><a href="mailto:business@laserxprts.com" data-claim="C28"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>business@laserxprts.com</a></li>
+            <li><a href="tel:+918925842285"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>+91 89258 42285 <small>Indien</small></a></li>
+          </ul>
+          <div class="contact-hero__steps">
+            <p class="contact-hero__steps-title">So geht es weiter</p>
+            <ol role="list">
+              <li>Ein Techniker prüft Ihre Angaben</li>
+              <li>Wir melden uns mit Rückfragen oder einer ersten Einschätzung</li>
+              <li>Ferndiagnose, Einsatz vor Ort oder Werkstattreparatur</li>
+            </ol>
+          </div>
+        </div>
 
-    <section class="section" id="anfrage">
-      <div class="container content-layout">
-        <div>
-          <form class="form" data-enquiry-form data-endpoint="" method="post" aria-describedby="form-intro">
-            <p id="form-intro" class="text-muted">Pflichtfelder sind mit „Pflicht“ gekennzeichnet. Ihre Angaben verwenden wir ausschließlich zur Bearbeitung Ihrer Anfrage.</p>
+        <div class="contact-card">
+          <h2 class="contact-card__title">Ihre Anfrage</h2>
+          <form class="form form--compact" data-enquiry-form data-endpoint="" method="post" aria-describedby="form-intro">
+            <p id="form-intro" class="form__intro">Mit * gekennzeichnete Felder sind Pflicht. Ihre Angaben verwenden wir ausschließlich zur Bearbeitung Ihrer Anfrage.</p>
 
             <noscript><p class="form-status" data-state="error">Zum Absenden des Formulars wird JavaScript benötigt. Alternativ erreichen Sie uns per E-Mail an business@laserxprts.com.</p></noscript>
 
-            <div class="form__row">
-              <div class="field">
-                <label for="name">Name <span class="field__optional">(Pflicht)</span></label>
-                <input id="name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="name-error">
-                <p class="field__error" id="name-error" aria-live="polite"></p>
-              </div>
-              <div class="field">
-                <label for="company">Unternehmen <span class="field__optional">(optional)</span></label>
-                <input id="company" name="company" type="text" autocomplete="organization" maxlength="160">
-              </div>
+            <div class="field">
+              <label for="name">Name *</label>
+              <input id="name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="name-error">
+              <p class="field__error" id="name-error" aria-live="polite"></p>
             </div>
 
             <div class="form__row">
               <div class="field">
-                <label for="email">Geschäftliche E-Mail <span class="field__optional">(Pflicht)</span></label>
+                <label for="email">Geschäftliche E-Mail *</label>
                 <input id="email" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="email-error">
                 <p class="field__error" id="email-error" aria-live="polite"></p>
               </div>
               <div class="field">
-                <label for="phone">Telefon für Rückfragen <span class="field__optional">(optional)</span></label>
+                <label for="phone">Telefon <span class="field__optional">(optional)</span></label>
                 <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
               </div>
             </div>
 
-            <div class="form__row">
-              <div class="field">
-                <label for="topic">Anliegen <span class="field__optional">(Pflicht)</span></label>
-                <select id="topic" name="topic" required aria-describedby="topic-error">
-                  <option value="">Bitte wählen</option>
-                  <option value="repair">Störung / Reparatur</option>
-                  <option value="source">Laserquelle</option>
-                  <option value="head">Schneidkopf</option>
-                  <option value="retrofit">Retrofit / Upgrade</option>
-                  <option value="maintenance">Wartung / Servicevertrag</option>
-                  <option value="parts">Ersatz- und Verbrauchsteile</option>
-                  <option value="pre-purchase">Gebrauchtmaschinen-Beratung</option>
-                  <option value="other">Sonstiges</option>
-                </select>
-                <p class="field__error" id="topic-error" aria-live="polite"></p>
-              </div>
-              <div class="field">
-                <label for="machine">Anlage und Laserquelle <span class="field__optional">(optional)</span></label>
-                <input id="machine" name="machine" type="text" maxlength="200" aria-describedby="machine-hint">
-                <p class="field__hint" id="machine-hint">z. B. AMADA FO 3015, FANUC C4000 oder IPG 6 kW</p>
-              </div>
-            </div>
-
             <div class="field">
-              <label for="message">Fehlerbild bzw. Anfrage <span class="field__optional">(Pflicht)</span></label>
-              <textarea id="message" name="message" required maxlength="4000" aria-describedby="message-hint message-error"></textarea>
-              <p class="field__hint" id="message-hint">Alarmcodes, seit wann das Problem besteht, was bereits geprüft wurde. Fotos können Sie nach unserer Rückmeldung per E-Mail senden.</p>
+              <label for="message">Anlage und Fehlerbild *</label>
+              <textarea id="message" name="message" required maxlength="4000" rows="4" aria-describedby="message-hint message-error"></textarea>
+              <p class="field__hint" id="message-hint">z. B. AMADA FO 3015 mit IPG 6 kW – Alarmcodes, seit wann, was bereits geprüft wurde.</p>
               <p class="field__error" id="message-error" aria-live="polite"></p>
             </div>
 
@@ -102,40 +87,122 @@
             <div class="field">
               <div class="checkbox">
                 <input id="privacy" name="privacy" type="checkbox" required aria-describedby="privacy-error">
-                <label for="privacy">Ich habe die <a href="/datenschutz/">Datenschutzhinweise</a> gelesen. Meine Angaben werden zur Bearbeitung der Anfrage verwendet. <span class="field__optional">(Pflicht)</span></label>
+                <label for="privacy">Ich habe die <a href="/datenschutz/">Datenschutzhinweise</a> gelesen. *</label>
               </div>
               <p class="field__error" id="privacy-error" aria-live="polite"></p>
             </div>
 
             <p class="form-status" data-form-status role="status" aria-live="polite"></p>
 
-            <div class="btn-row">
-              <button class="btn btn--primary" type="submit">Anfrage senden</button>
-            </div>
+            <button class="btn btn--primary contact-card__submit" type="submit">Anfrage senden</button>
+            <p class="fineprint"><span class="todo">Ansprechpartner / Anschrift für Deutschland – vom Unternehmen zu ergänzen</span></p>
           </form>
         </div>
+      </div>
+    </section>
 
-        <aside class="aside-card" aria-labelledby="direct-title">
-          <h2 id="direct-title">Direkter Kontakt</h2>
-          <ul class="contact-lines" role="list">
-            <li><small>E-Mail</small><a href="mailto:business@laserxprts.com" data-claim="C28">business@laserxprts.com</a></li>
-            <li><small>Telefon (Indien)</small><a href="tel:+918925842285">+91 89258 42285</a></li>
-          </ul>
-          <h3 class="mt-6">Was nach Ihrer Anfrage passiert</h3>
-          <ol class="checklist" role="list">
-            <li>Ein Techniker prüft Ihre Angaben.</li>
-            <li>Wir melden uns mit Rückfragen oder einer ersten Einschätzung.</li>
-            <li>Gemeinsam entscheiden wir: Ferndiagnose, Einsatz vor Ort oder Werkstattreparatur.</li>
-          </ol>
-          <h3 class="mt-6">Hauptsitz</h3>
-          <address>
-            Laser Experts<br>
-            27/3, Anumepally, Zuzuvadi<br>
-            Hosur, Krishnagiri<br>
-            Tamil Nadu 635126<br>
-            Indien
-          </address>
-          <p class="fineprint"><span class="todo">Ansprechpartner / Anschrift für Deutschland – vom Unternehmen zu ergänzen</span></p>
-        </aside>
+    <section class="section section--paper" aria-labelledby="people-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div class="stack">
+            <p class="kicker">Ansprechpartner nach Thema</p>
+            <h2 id="people-title">Direkt die richtige Person <span class="hl">erreichen</span></h2>
+          </div>
+          <p class="lead">Service, Reparatur oder Vertrieb – für jedes Thema gibt es eine eigene Ansprechperson in unserem Team in Indien (Englisch).</p>
+        </div>
+        <ul class="people" role="list" data-claim="C52">
+          <li class="person">
+            <img class="person__photo" src="/assets/images/team/naveen-kumar.jpg" alt="Naveen Kumar" width="480" height="480" loading="lazy" decoding="async">
+            <p class="person__topic">Service</p>
+            <h3 class="person__name">Naveen Kumar</h3>
+            <p class="person__role">Teamleitung Feldservice</p>
+            <ul class="person__lines" role="list">
+              <li><a href="mailto:naveenkumar@laserxprts.com">naveenkumar@laserxprts.com</a></li>
+              <li><a href="tel:+917305054044">+91 73050 54044</a></li>
+            </ul>
+          </li>
+          <li class="person">
+            <img class="person__photo" src="/assets/images/team/manikandan.webp" alt="Manikandan" width="800" height="1156" loading="lazy" decoding="async">
+            <p class="person__topic">Reparatur</p>
+            <h3 class="person__name">Manikandan</h3>
+            <p class="person__role">Leitung Faserlaserquellen-Reparatur</p>
+            <ul class="person__lines" role="list">
+              <li><a href="mailto:manikandan@laserxprts.com">manikandan@laserxprts.com</a></li>
+              <li><a href="tel:+917305054042">+91 73050 54042</a></li>
+            </ul>
+          </li>
+          <li class="person">
+            <img class="person__photo" src="/assets/images/team/abinaya.jpg" alt="Abinaya" width="480" height="480" loading="lazy" decoding="async">
+            <p class="person__topic">Vertrieb</p>
+            <h3 class="person__name">Abinaya</h3>
+            <p class="person__role">Vertrieb Laseranlagen</p>
+            <ul class="person__lines" role="list">
+              <li><a href="mailto:abinaya@laserxprts.com">abinaya@laserxprts.com</a></li>
+              <li><a href="tel:+917305097183">+91 73050 97183</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="locations-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div class="stack">
+            <p class="kicker">Standorte</p>
+            <h2 id="locations-title">Büros und Service&shy;standorte in Indien</h2>
+          </div>
+          <p class="lead">Hauptsitz und Werkstatt befinden sich in Hosur. Weitere Büros betreuen Kunden in ganz Indien.</p>
+        </div>
+        <ul class="locations" role="list" data-claim="C53">
+          <li class="location location--hq">
+            <p class="location__tag">Hauptsitz &amp; Werkstatt</p>
+            <h3>Hosur</h3>
+            <address>27/3, Anumepally, Zuzuvadi<br>Hosur, Krishnagiri<br>Tamil Nadu 635126</address>
+          </li>
+          <li class="location">
+            <p class="location__tag">Büro</p>
+            <h3>Chennai</h3>
+            <address>Plot No. 408, Gandhi Street<br>Gnanamoorthy Nagar Extension, Ambattur<br>Pattravakkam, Chennai 600053</address>
+          </li>
+          <li class="location">
+            <p class="location__tag">Büro</p>
+            <h3>Coimbatore</h3>
+            <address>RC Garden, 214/5A, Anjugam Nagar<br>Chinnavedampatti, Coimbatore<br>Tamil Nadu 641049</address>
+          </li>
+          <li class="location">
+            <p class="location__tag">Büro</p>
+            <h3>Pune</h3>
+            <address>Building no. 8, Flat no. 002, AddressOne<br>Mamurdi, Gahunje, Dehu Road<br>Maharashtra 412101</address>
+          </li>
+          <li class="location">
+            <p class="location__tag">Büro</p>
+            <h3>Delhi NCR</h3>
+            <address>8th floor, 801, Paras Trinity<br>Sector 63, Gurugram<br>Haryana 122002</address>
+          </li>
+          <li class="location location--remote">
+            <p class="location__tag">Fernbetreuung</p>
+            <h3>Bengaluru &amp; Hyderabad</h3>
+            <p>Remote-Service und Support für Kunden in beiden Städten.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--paper" aria-labelledby="channels-title">
+      <div class="container channels">
+        <div class="stack">
+          <p class="kicker">Weitere Kanäle</p>
+          <h2 id="channels-title">Reparaturen und Umbauten verfolgen</h2>
+          <p class="text-muted">Reparatur-Einblicke, Maschinen-Upgrades und Neuigkeiten aus dem Unternehmen (überwiegend Englisch).</p>
+        </div>
+        <ul class="social-links" role="list">
+          <li><a href="https://www.linkedin.com/company/laserexpertsindia-com/" rel="noopener"><svg class="social-links__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.youtube.com/@laserexperts-servicefirst1778" rel="noopener"><svg class="social-links__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>YouTube <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.instagram.com/laser_experts_official" rel="noopener"><svg class="social-links__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor"/></svg>Instagram <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.facebook.com/leibglr/" rel="noopener"><svg class="social-links__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.05V9.43c0-3.01 1.79-4.67 4.53-4.67 1.31 0 2.69.24 2.69.24v2.95h-1.51c-1.49 0-1.96.93-1.96 1.87v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.09 24 18.1 24 12.07z"/></svg>Facebook <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://x.com/laserxprts" rel="noopener"><svg class="social-links__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.59-6.64 7.59H.47l8.6-9.83L0 1.15h7.59l5.24 6.93zM17.61 20.64h2.04L6.49 3.24H4.3z"/></svg>X <span aria-hidden="true">↗</span></a></li>
+          <li><a class="social-links__doc" href="https://www.laserxprts.com/images/CATALAUGE.pdf" rel="noopener"><svg class="social-links__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg>Produktkatalog (PDF, Englisch) <span aria-hidden="true">↗</span></a></li>
+        </ul>
       </div>
     </section>
