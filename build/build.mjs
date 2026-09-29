@@ -27,6 +27,7 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ORIGIN, LOCALES, DEFAULT_LOCALE, EMAIL, PHONE } from "./site.mjs";
+import { renderCaseCarousel } from "./case-studies.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CONTENT = join(ROOT, "content");
@@ -83,25 +84,93 @@ for (const p of pages) {
 /* --- Partials ------------------------------------------------------------- */
 
 const isActive = (href, current) => href === current;
-const sectionActive = (item, current) => item.items?.some((i) => !i.all && (current === i.href || (i.href !== "/" && current.startsWith(i.href))));
+const matches = (href, current) => !href.startsWith("http") && (current === href || (href !== "/" && current.startsWith(href)));
+const ROW_ARROW = '<svg class="subnav__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+const EXTERNAL_ARROW = '<svg class="subnav__arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3h8v8M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+
+// Icons for dropdown rows with a description (site.mjs: item.icon)
+const navIcon = (d) => `<span class="subnav__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${d}</svg></span>`;
+const NAV_ICONS = {
+  engineer: navIcon('<path d="M6 10a6 6 0 0 1 12 0"/><path d="M4 10h16"/><path d="M8 10a4 4 0 0 0 8 0"/><path d="M5 21a7 7 0 0 1 9.5-6.5"/><path d="m17 15 1.5 1.5a2 2 0 0 0 2.5 2.5L22.5 20.5 20 23l-1.5-1.5a2 2 0 0 0-2.5-2.5L15 18z"/>'),
+  wrench: navIcon('<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>'),
+  laser: navIcon('<circle cx="12" cy="12" r="1.5"/><path d="M12 2v6M12 16v6M2 12h6M16 12h6M4.9 4.9l4.2 4.2M14.9 14.9l4.2 4.2M4.9 19.1l4.2-4.2M14.9 9.1l4.2-4.2"/>'),
+  gear: navIcon('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'),
+  box: navIcon('<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/>'),
+  chat: navIcon('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/>'),
+};
+
+const sectionActive = (item, current) =>
+  (item.activePrefix && current.startsWith(item.activePrefix)) ||
+  item.items?.some((i) => !i.all && matches(i.href, current)) ||
+  item.groups?.some((g) => g.items.some((i) => matches(i.href, current)));
+// Footer links (e.g. "Kontakt aufnehmen") deliberately do not mark a section active.
+
+const subLink = (sub, current, extraClass = "") => {
+  const cur = isActive(sub.href, current) ? ' aria-current="page"' : "";
+  const ext = sub.external ? ' rel="noopener"' : "";
+  return `<a class="subnav__link${extraClass}" href="${sub.href}"${ext}${cur}>${text(sub.label)}${sub.external ? EXTERNAL : ""}</a>`;
+};
 
 function renderNav(L, current) {
   const items = L.nav
     .map((item) => {
+      if (item.mega) {
+        const active = sectionActive(item, current);
+        const groups = item.groups
+          .map(
+            (g, gi) => `<div class="mega__group">
+                <p class="mega__title" id="mega-${item.id}-${gi}">${text(g.title)}</p>
+                <ul class="subnav__list" role="list" aria-labelledby="mega-${item.id}-${gi}">
+                  ${g.items.map((sub) => `<li>${subLink(sub, current)}</li>`).join("\n                  ")}
+                </ul>
+              </div>`
+          )
+          .join("\n              ");
+        const footer = item.footer
+          .map((sub) => `<li>${subLink(sub, current, " subnav__link--all")}</li>`)
+          .join("\n                ");
+        return `<li class="primary-nav__item has-sub has-mega${active ? " is-active" : ""}">
+            <button class="primary-nav__link primary-nav__toggle" type="button" aria-expanded="false" aria-controls="sub-${item.id}" data-subnav-toggle>${text(item.label)}${CHEVRON}</button>
+            <div class="subnav subnav--mega" id="sub-${item.id}">
+              <div class="mega__groups">
+              ${groups}
+              </div>
+              <ul class="mega__footer" role="list">
+                ${footer}
+              </ul>
+            </div>
+          </li>`;
+      }
       if (item.items) {
         const active = sectionActive(item, current);
+        // Rows with a description render as a two-column card (icon, title + arrow, text)
+        const rich = item.items.every((sub) => sub.desc);
         const links = item.items
           .map((sub) => {
             const cur = isActive(sub.href, current) ? ' aria-current="page"' : "";
-            return `<li><a class="subnav__link${sub.all ? " subnav__link--all" : ""}" href="${sub.href}"${cur}>${text(sub.label)}</a></li>`;
+            const ext = sub.external ? ' rel="noopener"' : "";
+            const icon = sub.external ? EXTERNAL_ARROW : ROW_ARROW;
+            if (rich) {
+              // Sub-pages of this service as small links under the row (site.mjs: children)
+              const kids = sub.children?.length
+                ? `<ul class="subnav__children" role="list">${sub.children
+                    .map((c) => `<li><a href="${c.href}"${isActive(c.href, current) ? ' aria-current="page"' : ""}>${text(c.label)}</a></li>`)
+                    .join("")}</ul>`
+                : "";
+              return `<li${kids ? ' class="has-children"' : ""}><a class="subnav__link subnav__link--rich" href="${sub.href}"${ext}${cur}>${NAV_ICONS[sub.icon] || ""}<span class="subnav__text"><span class="subnav__title"><span>${text(sub.label)}</span>${icon}</span><span class="subnav__desc">${text(sub.desc)}</span></span></a>${kids}</li>`;
+            }
+            return `<li><a class="subnav__link" href="${sub.href}"${ext}${cur}><span>${text(sub.label)}</span>${icon}</a></li>`;
           })
-          .join("\n              ");
-        return `<li class="primary-nav__item has-sub${active ? " is-active" : ""}">
+          .join("\n                ");
+        const footer = item.footer
+          ? `\n              <a class="subnav__footer" href="${item.footer.href}"${isActive(item.footer.href, current) ? ' aria-current="page"' : ""}>${text(item.footer.label)}${ROW_ARROW}</a>`
+          : "";
+        return `<li class="primary-nav__item has-sub${rich ? " has-rich" : ""}${active ? " is-active" : ""}">
             <button class="primary-nav__link primary-nav__toggle" type="button" aria-expanded="false" aria-controls="sub-${item.id}" data-subnav-toggle>${text(item.label)}${CHEVRON}</button>
-            <div class="subnav${item.wide ? " subnav--wide" : ""}" id="sub-${item.id}">
+            <div class="subnav${rich ? " subnav--rich" : ""}" id="sub-${item.id}">
               <ul class="subnav__list" role="list">
-              ${links}
-              </ul>
+                ${links}
+              </ul>${footer}
             </div>
           </li>`;
       }
@@ -229,7 +298,9 @@ function renderPage(page) {
     .join("\n  ");
   const og = page.ogImage || DEFAULT_OG;
   const cta = page.cta === null ? null : page.cta || { label: L.cta.label, href: L.cta.href };
-  const body = page.body.replace("<!--breadcrumbs-->", renderBreadcrumbs(page, L));
+  const body = page.body
+    .replace("<!--breadcrumbs-->", renderBreadcrumbs(page, L))
+    .replace("<!--case-carousel-->", () => renderCaseCarousel(page.locale));
 
   return `<!doctype html>
 <html lang="${L.htmlLang}" class="no-js">
@@ -277,6 +348,7 @@ ${page.preload ? `\n  <link rel="preload" as="image" href="${page.preload}" fetc
         <li><a href="mailto:${EMAIL}">${EMAIL}</a></li>
         ${L.utility.links.map((l) => `<li><a href="${l.href}">${text(l.label)}</a></li>`).join("\n        ")}
       </ul>
+      ${renderLangSwitch(page, L)}
     </div>
   </div>
 
