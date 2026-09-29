@@ -96,6 +96,8 @@ Built (✔) · planned (○) · only if real content exists (△)
 
 Yellow is never used for body text on white (insufficient contrast); on white it appears only as a fill with ink text (≈ 10.5 : 1).
 
+**Exception (client decision, 2026-09-29):** the homepage heading highlight (`.hl`, e.g. "Precision **laser services**") uses #FFC700 text on white as well. Contrast is ≈ 1.6 : 1, below the WCAG 2.2 AA minimum of 3 : 1 for large text — an accepted accessibility deviation. Compliant alternative if needed: `#B28B00` (3.2 : 1).
+
 ## H. Typography system
 
 | Role | Family | Notes |

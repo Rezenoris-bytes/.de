@@ -76,7 +76,7 @@ Status: all **unverified** as of 2026-09-29. "Tag" = present in the prototype HT
 | C04 | 24/7 support | index hero | P | Staffed rota, Germany time zone, language | Omitted | – |
 | C05 | 98 % repeat customers | AMC meta | Q | CRM data, method | Omitted | – |
 | C06 | 100+ field engineers (60+ in brief) | about timeline | Q | Payroll/HR count; figures conflict | Omitted | – |
-| C07 | 3× faster cutting, 65–70 % energy savings after retrofit | home, retrofit | Q | Before/after measurements per case, method | Replaced by "values verified before publication" | ✔ |
+| C07 | 3× faster cutting, 65–70 % energy savings after retrofit | home, retrofit | Q | Before/after measurements per case, method | Home: shown as "up to 3× / around 65 %", tagged (requested by client); retrofit page: "values verified before publication" | ✔ |
 | C08 | 2.5× higher uptime | reference mockup only | Q | None known | Omitted | – |
 | C09 | 4,500+ industrial clients | index, about | Q | Customer list | Omitted | – |
 | C10 | 4.9 / 4.98 rating, "3K reviews", "industry rating" | index | Q | Named, verifiable review source | Omitted; no rating schema | – |
@@ -326,6 +326,13 @@ Brand colour changed to **#FFC700** (client instruction).
 | C43 | Chiller brands serviced | laser-chiller-repair.html | Job evidence | Kept, tagged |
 | C45 | Open positions / locations | careers.html | HR confirmation | India/UAE stated, DE TODO |
 | C46 | Upgrade speed "+300 %" | fiber-laser-upgrade.html | Test data | Omitted, "after feasibility check" |
+| C47 | AMC: priority breakdown support, discounted spare parts ("zero downtime" softened to "minimum downtime") | home (old site "What we do") | Contract template for DE, price list | Shown, tagged |
+| C48 | Case studies 02–04 on the home carousel (AMADA display fault, laser welding call-out, MAX 6 kW + 1.5 kW source repair) | Customer reviews quoted on the previous website (Sakthivel M., Karthik B., Gayathri K.) | Reviewer consent for reuse; confirm the reviews are genuine customer reviews (Google listing shows template-like wording on several reviews); ideally replace with documented job records | Shown, tagged, reviewer named by first name + initial only |
+| C49 | Company journey milestones (2019: 1,000+, 2023: 3,000+, 2024: 4,000+ machines; 2021 fibre/retrofit launch; 2022 UAE) and mission 2030 (10,000+ machines, 100+ engineers) | old aboutus.html (timeline, vision & mission) | Internal service records; the old site also says 4,500+ machines / clients in places – one consistent figure is needed | Shown, tagged |
+| C50 | "India's first CO2 laser machine service provider", "most trusted", "98 % repeat customer rate", "100+ field engineers" (2023) | old aboutus.html | Evidence for each; superlatives are risky under § 5 UWG | NOT used on the new site |
+| C51 | "Emergency service 24/7", "24-hour response", "pan-India coverage", "certified engineers" | old contactus.html (hero) | Service terms for Germany, certification proof | NOT used on the new site |
+| C52 | Topic contacts: Naveen Kumar (service), Manikandan (repair), Abinaya (sales) with e-mail and phone | old contactus.html | Confirm the roles are current and that all three agree to being named on the German site | Shown, tagged |
+| C53 | Office addresses Chennai, Coimbatore, Pune, Delhi NCR (Gurugram); remote support Bengaluru / Hyderabad | old contactus.html | Confirm the offices are current | Shown, tagged |
 
 Also carried over and still unverified: C19 cleanroom lab (class-100 claim on old site), C26 "50-point" audit, C29 refrigerant work (EU F-gas certification).
 
@@ -344,3 +351,24 @@ Also carried over and still unverified: C19 cleanroom lab (class-100 claim on ol
 3. Manage job postings server-side (or edit the HTML) instead of client-side "admin" logic.
 
 Nothing from this code was carried into the new site.
+
+## Manufacturer logos (homepage "Brands we service")
+
+Added 2026-09-29 at the client's request. Files in `website/assets/logos/brands/`.
+
+| Brand | Source |
+|---|---|
+| IPG, TRUMPF, LVD | Wikimedia Commons (marked public domain as simple logos) |
+| AMADA | Wikimedia Commons, CC BY-SA 3.0 |
+| Bystronic | bystronic.com (header SVG, cropped to the wordmark band) |
+| Precitec | precitec.com |
+| Bodor | bodor.com (header SVG, recoloured from white to dark for a light background) |
+| HSG | hsglaser.com |
+| BLM GROUP | blmgroup.com (inline `<style>` converted to fill attributes for the CSP) |
+| Raycus | en.raycuslaser.com |
+| JPT | en.jptoe.com |
+| MAX | maxphotonics.com (cropped to the "MAX" wordmark, Chinese characters removed) |
+| Raytools | raytools.ch |
+| GW, Ospri, BOCI, Tanaka | No verifiable official logo found — shown as name tiles |
+
+**Legal check required before launch:** showing third-party logos (not only names) can suggest an official partnership (§ 14 MarkenG, § 5 UWG). The fineprint disclaimer under the section remains; legal should confirm that logo use for compatibility information is acceptable, or the logos should be replaced with name tiles.
