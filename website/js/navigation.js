@@ -1,13 +1,13 @@
 /**
  * Navigation
- *  - Drawer (< 75em): disclosure button, Escape closes, focus handling.
+ *  - Drawer (< 64em): disclosure button, Escape closes, focus handling.
  *  - Dropdowns: buttons with aria-expanded (disclosure pattern). On desktop
  *    they also open on hover / focus via CSS; Escape or an outside click
  *    closes them explicitly. In the drawer they act as accordions.
  */
 import { t } from "./language.js";
 
-const desktop = window.matchMedia("(min-width: 75em)");
+const desktop = window.matchMedia("(min-width: 64em)");
 
 function initSubmenus(nav) {
   const toggles = Array.from(nav.querySelectorAll("[data-subnav-toggle]"));
@@ -76,6 +76,9 @@ export function initNavigation() {
 
   const setOpen = (open) => {
     toggle.setAttribute("aria-expanded", String(open));
+    // The drawer starts right below the header, wherever the header is right now
+    // (the top bar above it scrolls away)
+    if (open) nav.style.setProperty("--drawer-top", `${Math.round(toggle.closest("header")?.getBoundingClientRect().bottom ?? 0)}px`);
     nav.classList.toggle("is-open", open);
     document.body.style.overflow = open ? "hidden" : "";
     if (label) label.textContent = open ? t("navClose") : t("navOpen");

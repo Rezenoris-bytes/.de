@@ -8,6 +8,7 @@
  */
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
+import { createReadStream } from "node:fs";
 import { join, extname, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -31,6 +32,8 @@ const TYPES = {
   ".avif": "image/avif",
   ".ico": "image/x-icon",
   ".woff2": "font/woff2",
+  ".mp4": "video/mp4",
+  ".webm": "video/webm",
 };
 
 const SECURITY_HEADERS = {
@@ -67,9 +70,30 @@ createServer(async (req, res) => {
     }
     if (!info) throw Object.assign(new Error(), { code: 404 });
 
-    const body = await readFile(path);
-    res.writeHead(200, { "Content-Type": TYPES[extname(path).toLowerCase()] || "application/octet-stream", ...SECURITY_HEADERS });
-    res.end(body);
+    const type = TYPES[extname(path).toLowerCase()] || "application/octet-stream";
+
+    // Byte ranges (browsers request video in chunks)
+    // "?norange" simulates a host without byte-range support (QA only)
+    const range = url.searchParams.has("norange") ? null : req.headers.range?.match(/^bytes=(\d*)-(\d*)$/);
+    if (range && info.size > 0) {
+      const start = range[1] ? Number(range[1]) : Math.max(0, info.size - Number(range[2]));
+      const end = range[1] && range[2] ? Math.min(Number(range[2]), info.size - 1) : info.size - 1;
+      if (start > end || start >= info.size) {
+        res.writeHead(416, { "Content-Range": `bytes */${info.size}` });
+        return res.end();
+      }
+      res.writeHead(206, {
+        "Content-Type": type,
+        "Content-Length": end - start + 1,
+        "Content-Range": `bytes ${start}-${end}/${info.size}`,
+        "Accept-Ranges": "bytes",
+        ...SECURITY_HEADERS,
+      });
+      return createReadStream(path, { start, end }).pipe(res);
+    }
+
+    res.writeHead(200, { "Content-Type": type, "Content-Length": info.size, ...(url.searchParams.has("norange") ? {} : { "Accept-Ranges": "bytes" }), ...SECURITY_HEADERS });
+    createReadStream(path).pipe(res);
   } catch (error) {
     const code = error.code === 403 ? 403 : 404;
     const page = code === 404 ? await readFile(join(ROOT, "404.html")).catch(() => "Not found") : "Forbidden";

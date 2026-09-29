@@ -9,6 +9,8 @@ import { initTabs } from "./tabs.js";
 import { initCompare } from "./compare.js";
 import { initForms } from "./forms.js";
 import { initConsent } from "./consent.js";
+import { initHeroVideo, initVideoDialog } from "./video.js";
+import { initCarousel } from "./carousel.js";
 
 document.documentElement.classList.replace("no-js", "js");
 
@@ -17,7 +19,7 @@ if (new URLSearchParams(window.location.search).has("review")) {
   document.documentElement.classList.add("claim-review");
 }
 
-const features = [initNavigation, initMobileCta, initTabs, initCompare, initForms, initConsent, initAnimations];
+const features = [initNavigation, initMobileCta, initTabs, initCompare, initForms, initConsent, initAnimations, initHeroVideo, initVideoDialog, initCarousel];
 
 features.forEach((init) => {
   try {

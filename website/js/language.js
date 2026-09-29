@@ -19,6 +19,8 @@ const STRINGS = {
     compareLabel: "Vorher-Nachher-Vergleich verschieben",
     consentSaved: "Ihre Cookie-Einstellungen wurden gespeichert.",
     embedLoad: "Externen Inhalt laden",
+    videoPause: "Video anhalten",
+    videoPlay: "Video abspielen",
   },
   en: {
     navOpen: "Menu",
@@ -34,6 +36,8 @@ const STRINGS = {
     compareLabel: "Move before/after comparison",
     consentSaved: "Your cookie settings have been saved.",
     embedLoad: "Load external content",
+    videoPause: "Pause video",
+    videoPlay: "Play video",
   },
 };
 
