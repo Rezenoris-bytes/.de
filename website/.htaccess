@@ -1,0 +1,97 @@
+# ===========================================================================
+# Laser Experts Germany — Apache / LiteSpeed configuration
+# Review every line against the real hosting before go-live.
+# ===========================================================================
+
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddDefaultCharset utf-8
+
+<IfModule mod_mime.c>
+  AddType text/javascript .js .mjs
+  AddType font/woff2 .woff2
+  AddType image/avif .avif
+  AddType image/webp .webp
+  AddType application/manifest+json .webmanifest
+</IfModule>
+
+# --- HTTPS + canonical host -------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Force HTTPS
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # Force www (switch to non-www if that is the chosen canonical host)
+  RewriteCond %{HTTP_HOST} !^www\. [NC]
+  RewriteRule ^ https://www.%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # Enforce trailing slash on directory URLs (one canonical URL per page)
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_URI} !/$
+  RewriteRule ^(.*)$ /$1/ [R=301,L]
+
+  # Block the tooling folder from the web
+  RewriteRule ^tools/ - [F,L]
+
+  # Legacy URLs → see docs/03-seo-migration-and-claims.md, section "Redirects".
+  # Only needed if this site is deployed on a domain that previously served
+  # the old .html pages. Do not blanket-redirect to the homepage.
+  # RewriteRule ^fieldservice\.html$ /dienstleistungen/#feldservice [R=301,L,NE]
+  # RewriteRule ^amada-co2-to-fiber-laser-retrofit\.html$ /dienstleistungen/co2-zu-faserlaser-retrofit/ [R=301,L]
+  # RewriteRule ^fiber-laser-source-repair\.html$ /dienstleistungen/laserquellen-reparatur/ [R=301,L]
+  # RewriteRule ^gallery\.html$ /referenzen/ [R=301,L]
+  # RewriteRule ^aboutus\.html$ /unternehmen/ [R=301,L]
+  # RewriteRule ^contactus\.html$ /kontakt/ [R=301,L]
+</IfModule>
+
+# --- Security headers ------------------------------------------------------
+<IfModule mod_headers.c>
+  # CSP: everything same-origin. No inline scripts or styles; JSON-LD blocks
+  # are data, not executed script. When a form endpoint is chosen, add its
+  # origin to form-action and connect-src — nothing else.
+  Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests"
+
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), interest-cohort=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set X-Frame-Options "DENY"
+
+  # Enable HSTS only after HTTPS works on every relevant host (incl. www).
+  # Start with a short max-age, then raise to 31536000.
+  # Header always set Strict-Transport-Security "max-age=300"
+
+  Header unset X-Powered-By
+</IfModule>
+
+# --- Caching ---------------------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType text/javascript "access plus 7 days"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/avif "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.woff2$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+# --- Compression -----------------------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/json image/svg+xml application/xml text/plain
+</IfModule>

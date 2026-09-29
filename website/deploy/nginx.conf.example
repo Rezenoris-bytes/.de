@@ -1,0 +1,51 @@
+# ===========================================================================
+# Laser Experts Germany — Nginx equivalent of .htaccess
+# Include inside the HTTPS server block for www.TARGET-DOMAIN.de
+# ===========================================================================
+
+root /var/www/laser-experts-de;
+index index.html;
+charset utf-8;
+error_page 404 /404.html;
+
+# Canonical URLs: directories always end with a slash
+location / {
+    try_files $uri $uri/ =404;
+}
+
+location ^~ /tools/ { return 403; }
+
+# Security headers ("always" so they are also sent on error pages)
+add_header Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; frame-src 'none'; manifest-src 'self'; upgrade-insecure-requests" always;
+add_header X-Content-Type-Options "nosniff" always;
+add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+add_header Permissions-Policy "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()" always;
+add_header Cross-Origin-Opener-Policy "same-origin" always;
+add_header X-Frame-Options "DENY" always;
+# Enable only after HTTPS is confirmed on all hosts; start with a short max-age.
+# add_header Strict-Transport-Security "max-age=300" always;
+
+server_tokens off;
+
+# Caching — NOTE: add_header inside a location replaces the server-level
+# headers, so security headers are repeated via an include in practice.
+location ~* \.(?:woff2)$ {
+    expires 1y;
+    add_header Cache-Control "public, max-age=31536000, immutable";
+    include snippets/laser-experts-security-headers.conf;
+}
+location ~* \.(?:css|js)$ {
+    expires 7d;
+    include snippets/laser-experts-security-headers.conf;
+}
+location ~* \.(?:avif|webp|jpe?g|png|svg|ico)$ {
+    expires 30d;
+    include snippets/laser-experts-security-headers.conf;
+}
+
+gzip on;
+gzip_types text/css text/javascript application/json image/svg+xml application/xml text/plain;
+
+# HTTP → HTTPS and non-www → www belong in separate server blocks:
+# server { listen 80; server_name TARGET-DOMAIN.de www.TARGET-DOMAIN.de; return 301 https://www.TARGET-DOMAIN.de$request_uri; }
+# server { listen 443 ssl; server_name TARGET-DOMAIN.de; return 301 https://www.TARGET-DOMAIN.de$request_uri; }

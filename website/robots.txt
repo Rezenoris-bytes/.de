@@ -1,0 +1,8 @@
+# Laser Experts Germany
+# Replace TARGET-DOMAIN.de with the production domain before launch.
+
+User-agent: *
+Allow: /
+Disallow: /tools/
+
+Sitemap: https://TARGET-DOMAIN.de/sitemap.xml

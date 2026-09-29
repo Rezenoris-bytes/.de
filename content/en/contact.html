@@ -1,0 +1,140 @@
+<!--
+{
+  "id": "contact",
+  "path": "/en/contact/",
+  "title": "Contact & Technical Enquiry | Laser Experts",
+  "description": "Send a technical enquiry about repair, retrofit or maintenance of your laser cutting machine – an engineer replies with an initial assessment.",
+  "breadcrumb": [
+    [
+      "Contact",
+      "/en/contact/"
+    ]
+  ],
+  "schema": [
+    {
+      "@type": "ContactPage",
+      "url": "https://TARGET-DOMAIN.de/en/contact/",
+      "inLanguage": "en",
+      "about": {
+        "@id": "https://TARGET-DOMAIN.de/#organization"
+      }
+    }
+  ],
+  "cta": null
+}
+-->
+    <section class="page-hero">
+      <div class="container page-hero__inner">
+        <!--breadcrumbs-->
+        <h1>Send a technical enquiry</h1>
+        <p class="lead">Describe your machine and the problem. An engineer reviews your details and gets back to you with an initial assessment and the recommended next step.</p>
+      </div>
+    </section>
+
+    <section class="section" id="enquiry">
+      <div class="container content-layout">
+        <div>
+          <form class="form" data-enquiry-form data-endpoint="" method="post" aria-describedby="form-intro">
+            <p id="form-intro" class="text-muted">Required fields are marked “required”. We use your details solely to process your enquiry.</p>
+
+            <noscript><p class="form-status" data-state="error">JavaScript is required to submit this form. Alternatively, email us at business@laserxprts.com.</p></noscript>
+
+            <div class="form__row">
+              <div class="field">
+                <label for="name">Name <span class="field__optional">(required)</span></label>
+                <input id="name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="name-error">
+                <p class="field__error" id="name-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="company">Company <span class="field__optional">(optional)</span></label>
+                <input id="company" name="company" type="text" autocomplete="organization" maxlength="160">
+              </div>
+            </div>
+
+            <div class="form__row">
+              <div class="field">
+                <label for="email">Business email <span class="field__optional">(required)</span></label>
+                <input id="email" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="email-error">
+                <p class="field__error" id="email-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="phone">Phone for queries <span class="field__optional">(optional)</span></label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+              </div>
+            </div>
+
+            <div class="form__row">
+              <div class="field">
+                <label for="topic">Topic <span class="field__optional">(required)</span></label>
+                <select id="topic" name="topic" required aria-describedby="topic-error">
+                  <option value="">Please choose</option>
+                  <option value="repair">Fault / repair</option>
+                  <option value="source">Laser source</option>
+                  <option value="head">Cutting head</option>
+                  <option value="retrofit">Retrofit / upgrade</option>
+                  <option value="maintenance">Maintenance / service contract</option>
+                  <option value="parts">Spare parts &amp; consumables</option>
+                  <option value="pre-purchase">Pre-purchase consultation</option>
+                  <option value="other">Other</option>
+                </select>
+                <p class="field__error" id="topic-error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="machine">Machine and laser source <span class="field__optional">(optional)</span></label>
+                <input id="machine" name="machine" type="text" maxlength="200" aria-describedby="machine-hint">
+                <p class="field__hint" id="machine-hint">e.g. AMADA FO 3015, FANUC C4000 or IPG 6 kW</p>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="message">Fault description or request <span class="field__optional">(required)</span></label>
+              <textarea id="message" name="message" required maxlength="4000" aria-describedby="message-hint message-error"></textarea>
+              <p class="field__hint" id="message-hint">Alarm codes, since when the problem occurs, what has already been checked. You can send photos by email after our reply.</p>
+              <p class="field__error" id="message-error" aria-live="polite"></p>
+            </div>
+
+            <div class="hp-field" aria-hidden="true">
+              <label for="website">Website</label>
+              <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" data-honeypot>
+            </div>
+
+            <div class="field">
+              <div class="checkbox">
+                <input id="privacy" name="privacy" type="checkbox" required aria-describedby="privacy-error">
+                <label for="privacy">I have read the <a href="/en/privacy/">privacy notice</a>. My details will be used to process the enquiry. <span class="field__optional">(required)</span></label>
+              </div>
+              <p class="field__error" id="privacy-error" aria-live="polite"></p>
+            </div>
+
+            <p class="form-status" data-form-status role="status" aria-live="polite"></p>
+
+            <div class="btn-row">
+              <button class="btn btn--primary" type="submit">Send enquiry</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="aside-card" aria-labelledby="direct-title">
+          <h2 id="direct-title">Direct contact</h2>
+          <ul class="contact-lines" role="list">
+            <li><small>Email</small><a href="mailto:business@laserxprts.com" data-claim="C28">business@laserxprts.com</a></li>
+            <li><small>Phone (India)</small><a href="tel:+918925842285">+91 89258 42285</a></li>
+          </ul>
+          <h3 class="mt-6">What happens after your enquiry</h3>
+          <ol class="checklist" role="list">
+            <li>An engineer reviews your details.</li>
+            <li>We get back to you with questions or an initial assessment.</li>
+            <li>Together we decide: remote diagnosis, on-site visit or workshop repair.</li>
+          </ol>
+          <h3 class="mt-6">Headquarters</h3>
+          <address>
+            Laser Experts<br>
+            27/3, Anumepally, Zuzuvadi<br>
+            Hosur, Krishnagiri<br>
+            Tamil Nadu 635126<br>
+            India
+          </address>
+          <p class="fineprint"><span class="todo">Contact person / address for Germany – to be provided by the company</span></p>
+        </aside>
+      </div>
+    </section>

@@ -1,0 +1,26 @@
+/* ==========================================================================
+   PRE-LAUNCH ONLY — remove the <link> to this file before go-live.
+
+   Claim review mode. Open any page with ?review (e.g. /?review) to outline
+   every unverified company claim. Normal visits show nothing.
+   Each claim carries data-claim="C##", matching the claims matrix in
+   docs/03-seo-migration-and-claims.md. A claim may be published only once
+   its row in the matrix is marked "verified" and the attribute is removed.
+   ========================================================================== */
+
+.claim-review [data-claim] {
+  outline: 2px dashed #c2410c;
+  outline-offset: 2px;
+}
+
+.claim-review [data-claim]::after {
+  content: " ⚑ " attr(data-claim);
+  font-family: var(--f-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: #c2410c;
+  background: #fff7ed;
+  padding: 0 0.25em;
+  vertical-align: super;
+}
