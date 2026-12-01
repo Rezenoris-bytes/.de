@@ -13,86 +13,72 @@
   "schema": [
     {
       "@type": "ContactPage",
-      "url": "https://TARGET-DOMAIN.de/en/contact/",
+      "url": "https://laserexprts.de/en/contact/",
       "inLanguage": "en",
       "about": {
-        "@id": "https://TARGET-DOMAIN.de/#organization"
+        "@id": "https://laserexprts.de/#organization"
       }
     }
   ],
   "cta": null
 }
 -->
-    <section class="page-hero">
-      <div class="container page-hero__inner">
-        <!--breadcrumbs-->
-        <h1>Send a technical enquiry</h1>
-        <p class="lead">Describe your machine and the problem. An engineer reviews your details and gets back to you with an initial assessment and the recommended next step.</p>
+    <section class="contact-hero" id="enquiry">
+      <div class="contact-hero__bg" aria-hidden="true">
+        <img src="/assets/images/process-initial-contact.jpg" alt="" width="1024" height="683" fetchpriority="high" decoding="async">
       </div>
-    </section>
+      <div class="container contact-hero__inner">
+        <div class="contact-hero__text">
+          <!--breadcrumbs-->
+          <h1>Send a <span class="hl">technical enquiry</span></h1>
+          <p class="lead">Describe your machine and the fault. An engineer reviews your details and replies with an initial assessment and the recommended next step.</p>
+          <ul class="contact-hero__direct" role="list">
+            <li><a href="mailto:contact@laserexprts.de" data-claim="C28"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>contact@laserexprts.de</a></li>
+            <li><a href="tel:+4915126077155" aria-label="Phone (Germany): +49 1512 6077155"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>+49 1512 6077155 <small>Germany</small></a></li>
+          </ul>
+          <div class="contact-hero__steps">
+            <p class="contact-hero__steps-title">What happens next</p>
+            <ol role="list">
+              <li>An engineer reviews your details</li>
+              <li>We reply with questions or a first assessment</li>
+              <li>Remote diagnosis, on-site visit or workshop repair</li>
+            </ol>
+          </div>
+        </div>
 
-    <section class="section" id="enquiry">
-      <div class="container content-layout">
-        <div>
-          <form class="form" data-enquiry-form data-endpoint="" method="post" aria-describedby="form-intro">
-            <p id="form-intro" class="text-muted">Required fields are marked “required”. We use your details solely to process your enquiry.</p>
+        <div class="contact-card">
+          <h2 class="contact-card__title">Your enquiry</h2>
+          <form class="form form--compact" data-enquiry-form data-endpoint="/contact.php" method="post" aria-describedby="form-intro">
+            <p id="form-intro" class="form__intro">Fields marked * are required. We use your details only to process your enquiry.</p>
 
-            <noscript><p class="form-status" data-state="error">JavaScript is required to submit this form. Alternatively, email us at business@laserxprts.com.</p></noscript>
+            <noscript><p class="form-status" data-state="error">JavaScript is required to submit this form. Alternatively, email us at contact@laserexprts.de.</p></noscript>
 
-            <div class="form__row">
-              <div class="field">
-                <label for="name">Name <span class="field__optional">(required)</span></label>
-                <input id="name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="name-error">
-                <p class="field__error" id="name-error" aria-live="polite"></p>
-              </div>
-              <div class="field">
-                <label for="company">Company <span class="field__optional">(optional)</span></label>
-                <input id="company" name="company" type="text" autocomplete="organization" maxlength="160">
-              </div>
+            <div class="field">
+              <label for="name">Name *</label>
+              <input id="name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="name-error">
+              <p class="field__error" id="name-error" aria-live="polite"></p>
             </div>
 
             <div class="form__row">
               <div class="field">
-                <label for="email">Business email <span class="field__optional">(required)</span></label>
+                <label for="email">Business email *</label>
                 <input id="email" name="email" type="email" autocomplete="email" required maxlength="200" aria-describedby="email-error">
                 <p class="field__error" id="email-error" aria-live="polite"></p>
               </div>
               <div class="field">
-                <label for="phone">Phone for queries <span class="field__optional">(optional)</span></label>
+                <label for="phone">Phone <span class="field__optional">(optional)</span></label>
                 <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
               </div>
             </div>
 
-            <div class="form__row">
-              <div class="field">
-                <label for="topic">Topic <span class="field__optional">(required)</span></label>
-                <select id="topic" name="topic" required aria-describedby="topic-error">
-                  <option value="">Please choose</option>
-                  <option value="repair">Fault / repair</option>
-                  <option value="source">Laser source</option>
-                  <option value="head">Cutting head</option>
-                  <option value="retrofit">Retrofit / upgrade</option>
-                  <option value="maintenance">Maintenance / service contract</option>
-                  <option value="parts">Spare parts &amp; consumables</option>
-                  <option value="pre-purchase">Pre-purchase consultation</option>
-                  <option value="other">Other</option>
-                </select>
-                <p class="field__error" id="topic-error" aria-live="polite"></p>
-              </div>
-              <div class="field">
-                <label for="machine">Machine and laser source <span class="field__optional">(optional)</span></label>
-                <input id="machine" name="machine" type="text" maxlength="200" aria-describedby="machine-hint">
-                <p class="field__hint" id="machine-hint">e.g. AMADA FO 3015, FANUC C4000 or IPG 6 kW</p>
-              </div>
-            </div>
-
             <div class="field">
-              <label for="message">Fault description or request <span class="field__optional">(required)</span></label>
-              <textarea id="message" name="message" required maxlength="4000" aria-describedby="message-hint message-error"></textarea>
-              <p class="field__hint" id="message-hint">Alarm codes, since when the problem occurs, what has already been checked. You can send photos by email after our reply.</p>
+              <label for="message">Machine and fault *</label>
+              <textarea id="message" name="message" required maxlength="4000" rows="4" aria-describedby="message-hint message-error"></textarea>
+              <p class="field__hint" id="message-hint">e.g. AMADA FO 3015 with IPG 6 kW – alarm codes, since when, what has been checked.</p>
               <p class="field__error" id="message-error" aria-live="polite"></p>
             </div>
 
+            <!-- Honeypot: leave empty -->
             <div class="hp-field" aria-hidden="true">
               <label for="website">Website</label>
               <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" data-honeypot>
@@ -101,40 +87,153 @@
             <div class="field">
               <div class="checkbox">
                 <input id="privacy" name="privacy" type="checkbox" required aria-describedby="privacy-error">
-                <label for="privacy">I have read the <a href="/en/privacy/">privacy notice</a>. My details will be used to process the enquiry. <span class="field__optional">(required)</span></label>
+                <label for="privacy">I have read the <a href="/en/privacy/">privacy notice</a>. *</label>
               </div>
               <p class="field__error" id="privacy-error" aria-live="polite"></p>
             </div>
 
             <p class="form-status" data-form-status role="status" aria-live="polite"></p>
 
-            <div class="btn-row">
-              <button class="btn btn--primary" type="submit">Send enquiry</button>
-            </div>
+            <button class="btn btn--primary contact-card__submit" type="submit">Send enquiry</button>
+            <p class="fineprint form-de-contact">Your contact in Germany: <a href="#germany">Dinesh Rajendran</a></p>
           </form>
         </div>
+      </div>
+    </section>
 
-        <aside class="aside-card" aria-labelledby="direct-title">
-          <h2 id="direct-title">Direct contact</h2>
-          <ul class="contact-lines" role="list">
-            <li><small>Email</small><a href="mailto:business@laserxprts.com" data-claim="C28">business@laserxprts.com</a></li>
-            <li><small>Phone (India)</small><a href="tel:+918925842285">+91 89258 42285</a></li>
-          </ul>
-          <h3 class="mt-6">What happens after your enquiry</h3>
-          <ol class="checklist" role="list">
-            <li>An engineer reviews your details.</li>
-            <li>We get back to you with questions or an initial assessment.</li>
-            <li>Together we decide: remote diagnosis, on-site visit or workshop repair.</li>
-          </ol>
-          <h3 class="mt-6">Headquarters</h3>
-          <address>
-            Laser Experts<br>
-            27/3, Anumepally, Zuzuvadi<br>
-            Hosur, Krishnagiri<br>
-            Tamil Nadu 635126<br>
-            India
-          </address>
-          <p class="fineprint"><span class="todo">Contact person / address for Germany – to be provided by the company</span></p>
-        </aside>
+    <section class="section" id="germany" aria-labelledby="germany-contact-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="kicker">Germany</p>
+          <h2 id="germany-contact-title">Your contact <span class="hl">in Germany</span></h2>
+          <p class="lead">For customers in Germany: one specialist who speaks your machine’s language – from the first enquiry to commissioning.</p>
+        </div>
+        <article class="de-contact" data-claim="C63">
+          <div class="de-contact__photo">
+            <img src="/assets/images/team/dinesh-rajendran.jpg" alt="Dinesh Rajendran, Machine Tool Specialist and contact for customers in Germany" width="640" height="960" loading="lazy" decoding="async">
+          </div>
+          <div class="de-contact__body">
+            <p class="person__topic">Germany</p>
+            <h3 class="de-contact__name">Dinesh Rajendran</h3>
+            <p class="de-contact__role">Machine Tool Specialist</p>
+            <p class="de-contact__bio">22+ years of international experience in industrial automation, PLC/CNC software and advanced drive systems – commissioning machining centres, automated handling systems and special-purpose machinery, plus customer support and remote diagnostics.</p>
+            <p class="de-contact__edu">Degree in Mechatronics Engineering, with additional qualifications in Management.</p>
+            <ul class="leader__tags" role="list"><li>Industrial automation</li><li>PLC / CNC software</li><li>Drive systems</li><li>Remote diagnostics</li></ul>
+            <dl class="de-contact__lines">
+              <div><dt>Location</dt><dd>Germany</dd></div>
+              <div><dt>E-mail</dt><dd><a href="mailto:contact@laserexprts.de">contact@laserexprts.de</a></dd></div>
+              <div><dt>Phone</dt><dd><a href="tel:+4915126077155">+49 1512 6077155</a></dd></div>
+            </dl>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="/en/contact/#enquiry">Send an enquiry</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section--paper" aria-labelledby="people-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div class="stack">
+            <p class="kicker">Contacts by topic</p>
+            <h2 id="people-title">Talk to the right person <span class="hl">directly</span></h2>
+          </div>
+          <p class="lead">Service, repair or sales – each topic has its own contact in our team in India.</p>
+        </div>
+        <ul class="people" role="list" data-claim="C52">
+          <li class="person">
+            <img class="person__photo" src="/assets/images/team/naveen-kumar.jpg" alt="Naveen Kumar" width="480" height="480" loading="lazy" decoding="async">
+            <p class="person__topic">Service</p>
+            <h3 class="person__name">Naveen Kumar</h3>
+            <p class="person__role">Field service team leader</p>
+            <ul class="person__lines" role="list">
+              <li><a href="mailto:naveenkumar@laserxprts.com">naveenkumar@laserxprts.com</a></li>
+              <li><a href="tel:+917305054044">+91 73050 54044</a></li>
+            </ul>
+          </li>
+          <li class="person">
+            <img class="person__photo" src="/assets/images/team/manikandan.webp" alt="Manikandan" width="800" height="1156" loading="lazy" decoding="async">
+            <p class="person__topic">Repair</p>
+            <h3 class="person__name">Manikandan</h3>
+            <p class="person__role">Head of fiber laser source repair</p>
+            <ul class="person__lines" role="list">
+              <li><a href="mailto:manikandan@laserxprts.com">manikandan@laserxprts.com</a></li>
+              <li><a href="tel:+917305054042">+91 73050 54042</a></li>
+            </ul>
+          </li>
+          <li class="person">
+            <img class="person__photo" src="/assets/images/team/abinaya.jpg" alt="Abinaya" width="480" height="480" loading="lazy" decoding="async">
+            <p class="person__topic">Sales</p>
+            <h3 class="person__name">Abinaya</h3>
+            <p class="person__role">Laser machine sales manager</p>
+            <ul class="person__lines" role="list">
+              <li><a href="mailto:abinaya@laserxprts.com">abinaya@laserxprts.com</a></li>
+              <li><a href="tel:+917305097183">+91 73050 97183</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="locations-title">
+      <div class="container">
+        <div class="section-head section-head--split">
+          <div class="stack">
+            <p class="kicker">Locations</p>
+            <h2 id="locations-title">Offices and service locations in India</h2>
+          </div>
+          <p class="lead">Our headquarters and workshop are in Hosur. Further offices support customers across India.</p>
+        </div>
+        <ul class="locations" role="list" data-claim="C53">
+          <li class="location location--hq">
+            <p class="location__tag">Headquarters &amp; workshop</p>
+            <h3>Hosur</h3>
+            <address>27/3, Anumepally, Zuzuvadi<br>Hosur, Krishnagiri<br>Tamil Nadu 635126</address>
+          </li>
+          <li class="location">
+            <p class="location__tag">Office</p>
+            <h3>Chennai</h3>
+            <address>Plot No. 408, Gandhi Street<br>Gnanamoorthy Nagar Extension, Ambattur<br>Pattravakkam, Chennai 600053</address>
+          </li>
+          <li class="location">
+            <p class="location__tag">Office</p>
+            <h3>Coimbatore</h3>
+            <address>RC Garden, 214/5A, Anjugam Nagar<br>Chinnavedampatti, Coimbatore<br>Tamil Nadu 641049</address>
+          </li>
+          <li class="location">
+            <p class="location__tag">Office</p>
+            <h3>Pune</h3>
+            <address>Building no. 8, Flat no. 002, AddressOne<br>Mamurdi, Gahunje, Dehu Road<br>Maharashtra 412101</address>
+          </li>
+          <li class="location">
+            <p class="location__tag">Office</p>
+            <h3>Delhi NCR</h3>
+            <address>8th floor, 801, Paras Trinity<br>Sector 63, Gurugram<br>Haryana 122002</address>
+          </li>
+          <li class="location location--remote">
+            <p class="location__tag">Remote support</p>
+            <h3>Bengaluru &amp; Hyderabad</h3>
+            <p>Remote service and support for customers in both cities.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--paper" aria-labelledby="channels-title">
+      <div class="container channels">
+        <div class="stack">
+          <p class="kicker">More channels</p>
+          <h2 id="channels-title">Follow our repairs and upgrades</h2>
+          <p class="text-muted">Repair walkthroughs, machine upgrades and company news.</p>
+        </div>
+        <ul class="social-links" role="list">
+          <li><a href="https://www.linkedin.com/company/laserexpertsindia-com/" rel="noopener"><svg class="social-links__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>LinkedIn <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.youtube.com/@laserexperts-servicefirst1778" rel="noopener"><svg class="social-links__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg>YouTube <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.instagram.com/laser_experts_official" rel="noopener"><svg class="social-links__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor"/></svg>Instagram <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.facebook.com/leibglr/" rel="noopener"><svg class="social-links__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.05V9.43c0-3.01 1.79-4.67 4.53-4.67 1.31 0 2.69.24 2.69.24v2.95h-1.51c-1.49 0-1.96.93-1.96 1.87v2.25h3.33l-.53 3.49h-2.8V24C19.61 23.09 24 18.1 24 12.07z"/></svg>Facebook <span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://x.com/laserxprts" rel="noopener"><svg class="social-links__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.59-6.64 7.59H.47l8.6-9.83L0 1.15h7.59l5.24 6.93zM17.61 20.64h2.04L6.49 3.24H4.3z"/></svg>X <span aria-hidden="true">↗</span></a></li>
+          <li><a class="social-links__doc" href="https://www.laserxprts.com/images/CATALAUGE.pdf" rel="noopener"><svg class="social-links__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h4"/></svg>Product catalogue (PDF) <span aria-hidden="true">↗</span></a></li>
+        </ul>
       </div>
     </section>

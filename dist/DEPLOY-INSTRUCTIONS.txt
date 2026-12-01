@@ -1,0 +1,69 @@
+LASER EXPERTS GERMANY – DEPLOYMENT (laserexprts.de)
+Package: laserexprts-de-website.zip  (58 pages DE/EN, 70 folders, 194 files, static site + contact.php)
+
+------------------------------------------------------------------
+1. UPLOAD (Hostinger hPanel or any Apache hosting)
+------------------------------------------------------------------
+1. hPanel -> Websites -> laserexprts.de -> File Manager -> open "public_html".
+2. If an old version is there: delete its files first (or move them to a backup folder).
+3. Upload laserexprts-de-website.zip into public_html.
+4. Right-click the zip -> Extract -> extract into public_html itself (NOT into a subfolder).
+   Result: public_html/index.html, public_html/.htaccess, public_html/en/, ...
+5. Show hidden files (File Manager settings) and check that ".htaccess" exists.
+6. Check that these FOLDERS exist in public_html: assets, css, js, data, en, kontakt,
+   dienstleistungen, unternehmen, referenzen, impressum, datenschutz, karriere, cookie-richtlinie.
+   If css/ or js/ is missing, the extraction failed – delete everything and extract again.
+7. Delete the zip from public_html.
+
+------------------------------------------------------------------
+2. HOSTING SETTINGS
+------------------------------------------------------------------
+- SSL certificate active for laserexprts.de (the site forces HTTPS).
+- PHP version 8.1 or newer (hPanel -> Advanced -> PHP Configuration).
+- Create the mailbox  noreply@laserexprts.de  (hPanel -> Emails).
+  Also create  contact@laserexprts.de  – the contact form delivers there (blind copy to business@laserxprts.com).
+  The contact form sends from noreply@laserexprts.de.
+- WHERE ENQUIRIES ARE STORED: every form enquiry is saved FIRST to a private
+  CSV file (opens in Excel), then e-mailed. Look in hPanel -> File Manager:
+    enquiries/enquiries-YYYY-MM.csv   (one file per month)
+    enquiries/mail-log.txt            (one line per enquiry: "sent" or "MAIL FAILED")
+  The folder is created next to public_html (not reachable from the web).
+  If that is not allowed it is created as public_html/enquiries/ and blocked
+  by .htaccess. "MAIL FAILED" lines mean the mailboxes below are missing.
+- RELIABLE FORM E-MAILS (recommended): the form can send through Hostinger's
+  mail server with a login instead of PHP mail(), which fails now and then.
+    1. Create the mailbox noreply@laserexprts.de (hPanel -> Emails) and note its password.
+    2. Copy mail-config.example.php (in this folder), name the copy mail-config.php,
+       and enter the password where it says 'pass'.
+    3. Upload mail-config.php to the folder ABOVE public_html (not into public_html).
+  mail-log.txt then shows "sent | smtp"; errors are written there (never the password).
+- Check SPF/DKIM for laserexprts.de (hPanel -> Emails -> DNS settings) so form mails don't land in spam.
+- No .env / environment variables are needed.
+
+------------------------------------------------------------------
+3. TEST AFTER UPLOAD
+------------------------------------------------------------------
+[ ] https://laserexprts.de           German homepage loads WITH design (dark, yellow) – not a plain/blue page
+[ ] https://laserexprts.de/css/components.css  opens (no 404)
+[ ] https://laserexprts.de/en/       English homepage loads
+[ ] https://www.laserexprts.de       redirects to https://laserexprts.de
+[ ] A wrong URL shows the 404 page
+[ ] Cookie panel appears on the first visit; "Accept all" -> EuroBLECH popup opens shortly after
+[ ] Google Analytics -> Reports -> Realtime shows your visit after accepting
+[ ] Send one test enquiry via the contact form -> arrives at contact@laserexprts.de and business@laserxprts.com (check spam)
+
+------------------------------------------------------------------
+4. AFTER GO-LIVE
+------------------------------------------------------------------
+- Google Search Console: add laserexprts.de, submit https://laserexprts.de/sitemap.xml,
+  link it in Google Analytics (Admin -> Product links).
+- Bing Webmaster Tools: import from Search Console.
+- Google Analytics: accept the Data Processing Terms; set data retention (e.g. 14 months).
+
+------------------------------------------------------------------
+5. STILL OPEN IN THE CONTENT (yellow "to be provided" placeholders)
+------------------------------------------------------------------
+- Impressum (legal notice) and privacy policy: company details, retention periods,
+  Google Analytics retention period.
+- Germany contact Dinesh Rajendran: city/region, e-mail, phone, languages.
+- Unconfirmed claims C01–C63: see docs/03-seo-migration-and-claims.md.

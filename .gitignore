@@ -18,3 +18,7 @@ desktop.ini
 # Logs and temporary files
 *.log
 *.tmp
+
+# Enquiries saved by contact.php during local testing
+enquiries/
+website/enquiries/

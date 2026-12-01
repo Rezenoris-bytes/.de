@@ -29,23 +29,36 @@
 
 :root {
   /* --- Colour ----------------------------------------------------------- */
-  /* Laser Experts brand yellow (#FFC700, confirmed by the client). Used for
-     CTAs, active states, markers and key values — never for text on white. */
+  /* Laser Experts brand yellow (#FFC700, confirmed by the client) with the
+     orange "laser heat" gradient, on a dark theme (client decision). */
   --c-signal: #ffc700;
-  --c-signal-strong: #e6b300;
-  --c-signal-soft: #fff6d6;
+  --c-signal-strong: #ffb800;   /* hover: slightly deeper yellow */
+  --c-signal-soft: rgb(255 199 0 / 0.12); /* yellow tint behind icons */
 
-  --c-ink: #0e0f11;          /* near-black: dark sections, primary text */
-  --c-ink-2: #17191c;        /* raised dark surface */
-  --c-graphite: #2a2d32;     /* dark borders, secondary dark surface */
-  --c-steel: #5b6068;        /* secondary text on light (≈6.3:1 on white) */
-  --c-steel-light: #a3a8af;  /* secondary text on dark (≈8:1 on ink) */
-  --c-line: #dcdee1;         /* hairlines on light */
-  --c-line-dark: #34373c;    /* hairlines on dark */
-  --c-paper: #ffffff;
-  --c-paper-2: #f4f4f2;      /* off-white technical paper */
-  --c-error: #b3261e;
-  --c-success: #1e6b3a;
+  /* "Laser heat": mostly yellow with a hint of amber, the colour of cutting sparks.
+     Used for primary buttons, heading highlights, lines and progress bars. */
+  --c-heat: #ffb400;             /* amber: only a hint at gradient ends */
+  --c-heat-deep: #ffa000;
+  --grad-heat: linear-gradient(90deg, #ffd000 0%, #ffc700 60%, #ffae00 100%);
+  --grad-heat-strong: linear-gradient(90deg, #ffd400 0%, #ffc700 55%, #ffa800 100%);
+
+  /* Dark theme. Names are historical: "ink" = primary text, "paper" = page
+     background. Former dark sections use "night"; text on yellow/orange uses
+     "on-accent". */
+  --c-ink: #f5f5f2;          /* primary text */
+  --c-ink-2: #161616;        /* raised surface inside night sections */
+  --c-graphite: #2e2e2e;     /* borders on night sections */
+  --c-steel: #a8a8a8;        /* secondary text (≈8:1 on the page background) */
+  --c-steel-light: #a8a8a8;  /* secondary text on night sections */
+  --c-line: #242424;         /* hairlines */
+  --c-line-dark: #2a2a2a;    /* hairlines on night sections */
+  --c-paper: #000000;        /* page background and card surfaces */
+  --c-paper-2: #0f0f0f;      /* slightly raised surface */
+  --c-night: #0a0a0a;        /* former dark sections: hero, why, enquiry, footer */
+  --c-light: #f5f5f2;        /* light text on dark and photo backgrounds */
+  --c-on-accent: #0e0f11;    /* text on yellow / orange */
+  --c-error: #ff6b5e;
+  --c-success: #4fbf7a;
 
   /* --- Typography ------------------------------------------------------- */
   --f-display: "Archivo", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
@@ -58,8 +71,8 @@
   --fs-base: 1.0625rem;                                 /* 17px body */
   --fs-md: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
   --fs-lg: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
-  --fs-xl: clamp(1.75rem, 1.4rem + 1.6vw, 2.75rem);
-  --fs-2xl: clamp(2.125rem, 1.5rem + 3vw, 4.25rem);
+  --fs-xl: clamp(1.875rem, 1.45rem + 1.7vw, 2.875rem);   /* section headings: 30 → 46px */
+  --fs-2xl: clamp(2.25rem, 1.6rem + 3vw, 4.25rem);   /* page titles: 36 → 68px */
   --fs-hero: clamp(2.25rem, 1.6rem + 2.6vw, 3.75rem);
 
   --lh-tight: 1.05;
@@ -77,7 +90,7 @@
   --s-8: 4rem;
   --s-9: 6rem;
   --s-10: 8rem;
-  --section-y: clamp(4rem, 2.5rem + 6vw, 8rem);
+  --section-y: clamp(3.5rem, 2rem + 4vw, 6rem);
 
   /* --- Layout ----------------------------------------------------------- */
   --container: 80rem;        /* 1280px */
@@ -89,6 +102,9 @@
   --radius-0: 0;
   --radius-1: 2px;
   --radius-2: 4px;
+  --radius-btn: 8px;     /* buttons, inputs */
+  --radius-card: 16px;   /* cards, panels, images in cards */
+  --radius-lg: 24px;     /* hero card, large media */
   --shadow-1: 0 1px 2px rgb(14 15 17 / 0.06), 0 4px 16px rgb(14 15 17 / 0.06);
 
   /* --- Motion ----------------------------------------------------------- */

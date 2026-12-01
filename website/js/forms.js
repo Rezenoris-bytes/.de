@@ -94,6 +94,14 @@ export function initForms() {
           credentials: "omit",
           referrerPolicy: "strict-origin-when-cross-origin",
         });
+        if (response.status === 429) {
+          setStatus(form, "error", t("formRate"));
+          return;
+        }
+        if (response.status === 422) {
+          setStatus(form, "error", t("formFixErrors"));
+          return;
+        }
         if (!response.ok) throw new Error(String(response.status));
         form.reset();
         setStatus(form, "success", t("formSuccess"));

@@ -1,8 +1,24 @@
 # Laser Experts Germany
-# Replace TARGET-DOMAIN.de with the production domain before launch.
 
 User-agent: *
 Allow: /
 Disallow: /tools/
+Disallow: /contact.php
 
-Sitemap: https://TARGET-DOMAIN.de/sitemap.xml
+# Search and AI answer engines are welcome to read and cite the site
+# (site summary for AI assistants: https://laserexprts.de/llms.txt)
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Google-Extended
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /tools/
+Disallow: /contact.php
+
+Sitemap: https://laserexprts.de/sitemap.xml
