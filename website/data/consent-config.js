@@ -2,12 +2,13 @@
  * Consent configuration — the single source of truth for which optional
  * (non-essential) services the site uses.
  *
- * Current state: NO optional services are in use. The site sets no
- * cookies and loads no third-party trackers. Therefore the banner does not
- * appear automatically; the footer link "Cookie-Einstellungen" still opens
- * the settings panel so the state is transparent and auditable.
+ * Current state: two optional services:
+ *   • Google Analytics 4 (category "analytics", js/analytics.js)
+ *   • Google Ads conversion tracking (category "marketing", js/analytics.js)
+ * Both load only after consent; first-time visitors are asked automatically,
+ * the footer link reopens the panel.
  *
- * To add a service (e.g. analytics or a video platform):
+ * To add a service (e.g. a video platform):
  *  1. Add it to `services` with its category.
  *  2. Load it only via <script type="text/plain" data-consent="CATEGORY" data-src="…">
  *     or an embed gate <div data-consent-embed="CATEGORY" data-src="…">.
@@ -17,11 +18,14 @@
  */
 
 export const CONSENT_CONFIG = {
-  version: 1,
+  version: 3,
   storageKey: "le-consent",
   categories: ["media", "analytics", "marketing"],
   services: [
+    { id: "google-analytics", category: "analytics", origin: "https://www.googletagmanager.com" },
+    { id: "google-ads", category: "marketing", origin: "https://www.googletagmanager.com" },
     // Example (inactive):
     // { id: "youtube", category: "media", origin: "https://www.youtube-nocookie.com" },
   ],
 };
+

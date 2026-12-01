@@ -1,0 +1,38 @@
+/* ==========================================================================
+   Without JavaScript only. Loaded through <noscript> in the page head, so
+   these rules never apply (not even for a moment while the page loads)
+   when JavaScript runs. That prevents the expanded menu from flashing on
+   phones during load.
+   ========================================================================== */
+
+/* Mobile menu: a plain, expanded list in the page instead of the drawer */
+@media (max-width: 63.99em) {
+  .primary-nav {
+    position: static;
+    display: block;
+    padding: 0;
+  }
+
+  .subnav {
+    display: block;
+  }
+
+  .nav-toggle {
+    display: none;
+  }
+}
+
+/* Technology finder: every panel shown in sequence below the list */
+.finder__tabs {
+  display: none;
+}
+
+.finder__panel[hidden] {
+  display: grid !important;
+  border-top: 1px solid var(--c-line);
+}
+
+/* The video dialog needs JavaScript */
+[data-video-dialog-open] {
+  display: none;
+}

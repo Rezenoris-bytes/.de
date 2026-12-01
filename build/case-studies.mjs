@@ -25,10 +25,11 @@ const ARROW = (d) =>
 /* --- Data ------------------------------------------------------------------ */
 
 const IMAGES = {
-  fo3015: { src: "/assets/images/case-amada-fo-3015-retrofit.jpg", width: 1024, height: 682 },
-  quattro: { src: "/assets/images/case-amada-quattro-engineer.jpg", width: 1024, height: 682 },
-  onsite: { src: "/assets/images/company-service-engineer.jpg", width: 1600, height: 1201 },
-  maxSource: { src: "/assets/images/gallery/r8.jpg", width: 960, height: 1280 },
+  trumpf: { src: "/assets/images/trumpf/trumpf-machine.webp", width: 1280, height: 577 },
+  fo3015: { src: "/assets/images/md/case-amada-fo-3015-retrofit.webp", width: 900, height: 599 },
+  quattro: { src: "/assets/images/md/case-amada-quattro-engineer.webp", width: 900, height: 599 },
+  onsite: { src: "/assets/images/md/company-service-engineer.webp", width: 900, height: 676 },
+  maxSource: { src: "/assets/images/md/gallery-r8.webp", width: 640, height: 853 },
 };
 
 export const CASE_STUDIES = {
@@ -44,13 +45,23 @@ export const CASE_STUDIES = {
     sourceNote: (name) => `Based on a customer review by ${name}.`,
     cases: [
       {
-        image: { ...IMAGES.fo3015, alt: "AMADA FO 3015 labelled Retrofitted by Laser Experts India after conversion to fibre laser" },
+        image: { ...IMAGES.trumpf, alt: "TRUMPF laser cutting machine with cutting head over the cutting table after the retrofit" },
         category: "Retrofit",
-        metadata: "AMADA FO 3015 · FANUC C4000 → fibre laser source · FANUC 160i-L",
-        title: "From CO2 resonator to fibre laser source – keeping the existing mechanics and control",
+        metadata: "TRUMPF · TruFlow 6000 CO₂ → fiber laser source · Siemens drives",
+        title: "TRUMPF CO₂ machine converted to a fiber laser",
+        href: "/en/services/co2-to-fiber-laser-retrofit/#retrofits",
+        problem: "TRUMPF cutting machine running on a TruFlow 6000 CO₂ resonator.",
+        solution: "Fiber laser source and chiller installed; control cabinet adapted to the existing Siemens drives and AS-i safety.",
+        result: 'Cutting tests on the retrofitted machine. <span data-claim="C64">Figures are verified before publication.</span>',
+      },
+      {
+        image: { ...IMAGES.fo3015, alt: "AMADA FO 3015 labelled Retrofitted by Laser Experts India after conversion to fiber laser" },
+        category: "Retrofit",
+        metadata: "AMADA FO 3015 · FANUC C4000 → fiber laser source · FANUC 160i-L",
+        title: "From CO₂ resonator to fiber laser source – keeping the existing mechanics and control",
         href: "/en/references/#amada-fo-3015",
-        problem: "Maintenance-intensive CO2 resonator on a mechanically sound machine.",
-        solution: "Fibre laser source and autofocus cutting head, integrated with the FANUC control.",
+        problem: "Maintenance-intensive CO₂ resonator on a mechanically sound machine.",
+        solution: "Fiber laser source and autofocus cutting head, integrated with the FANUC control.",
         result: 'Cutting stainless steel, mild steel and reflective metals. <span data-claim="C07">Figures are verified before publication.</span>',
       },
       {
@@ -74,11 +85,11 @@ export const CASE_STUDIES = {
         source: "Karthik B.",
       },
       {
-        image: { ...IMAGES.maxSource, alt: "Engineer working on an open MAX fibre laser source" },
+        image: { ...IMAGES.maxSource, alt: "Engineer working on an open MAX fiber laser source" },
         category: "Laser source repair",
-        metadata: "MAX fibre laser sources · 6 kW and 1.5 kW",
-        title: "Two MAX fibre laser sources repaired",
-        problem: "Defective MAX fibre laser sources, 6 kW and 1.5 kW.",
+        metadata: "MAX fiber laser sources · 6 kW and 1.5 kW",
+        title: "Two MAX fiber laser sources repaired",
+        problem: "Defective MAX fiber laser sources, 6 kW and 1.5 kW.",
         solution: "Repair of both sources.",
         result: "Both sources repaired – the customer highlights the know-how of the team.",
         source: "Gayathri K.",
@@ -97,12 +108,22 @@ export const CASE_STUDIES = {
     sourceNote: (name) => `Nach einer Kundenbewertung von ${name} (Original auf Englisch).`,
     cases: [
       {
+        image: { ...IMAGES.trumpf, alt: "TRUMPF-Laserschneidanlage mit Schneidkopf über dem Schneidtisch nach dem Retrofit" },
+        category: "Retrofit",
+        metadata: "TRUMPF · TruFlow 6000 CO₂ → Faserlaserquelle · Siemens-Antriebe",
+        title: "TRUMPF-CO₂-Anlage auf Faserlaser umgerüstet",
+        href: "/dienstleistungen/co2-zu-faserlaser-retrofit/#retrofits",
+        problem: "TRUMPF-Schneidanlage mit TruFlow-6000-CO₂-Resonator.",
+        solution: "Faserlaserquelle und Chiller eingebaut; Schaltschrank an die vorhandenen Siemens-Antriebe und die AS-i-Sicherheit angepasst.",
+        result: 'Schneidtests an der umgerüsteten Anlage. <span data-claim="C64">Kennwerte werden vor Veröffentlichung verifiziert.</span>',
+      },
+      {
         image: { ...IMAGES.fo3015, alt: "AMADA FO 3015 mit Aufschrift Retrofitted by Laser Experts India nach dem Umbau auf Faserlaser" },
         category: "Retrofit",
         metadata: "AMADA FO 3015 · FANUC C4000 → Faserlaserquelle · FANUC 160i-L",
-        title: "Vom CO2-Resonator zur Faser&shy;laser&shy;quelle – bei vorhandener Mechanik und Steuerung",
+        title: "Vom CO₂-Resonator zur Faser&shy;laser&shy;quelle – bei vorhandener Mechanik und Steuerung",
         href: "/referenzen/#amada-fo-3015",
-        problem: "Wartungsintensiver CO2-Resonator bei mechanisch gut erhaltener Maschine.",
+        problem: "Wartungsintensiver CO₂-Resonator bei mechanisch gut erhaltener Maschine.",
         solution: "Faserlaserquelle und Autofokus-Schneidkopf, Anbindung an die FANUC-Steuerung.",
         result: 'Schneiden von Edelstahl, Baustahl und reflektierenden Metallen. <span data-claim="C07">Kennwerte werden vor Veröffentlichung verifiziert.</span>',
       },

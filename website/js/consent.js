@@ -16,9 +16,9 @@ import { currentLocale } from "./language.js";
 const TEXT = {
   de: {
     title: "Cookie-Einstellungen",
-    intro: "Wir verwenden nur technisch notwendige Speicherungen. Optionale Dienste werden erst nach Ihrer Einwilligung geladen. Sie können Ihre Auswahl jederzeit über „Cookie-Einstellungen“ im Fußbereich ändern.",
+    intro: "Wir nutzen Statistik- und Marketing-Cookies (Google Analytics, Google Ads) nur mit Ihrer Einwilligung, um die Website zu verbessern und den Erfolg unserer Anzeigen zu messen. Ihre Auswahl können Sie jederzeit unter „Cookie-Einstellungen“ im Fußbereich ändern.",
     none: "Diese Website nutzt derzeit keine optionalen Dienste wie Analyse-, Marketing- oder externe Medienangebote. Es werden keine Cookies gesetzt.",
-    policy: "Mehr dazu in der Cookie-Richtlinie",
+    policy: "Cookie-Richtlinie",
     policyHref: "/cookie-richtlinie/",
     essential: ["Notwendig", "Speichert Ihre Cookie-Auswahl. Immer aktiv."],
     media: ["Externe Medien", "z. B. eingebettete Videos von Drittanbietern."],
@@ -27,13 +27,15 @@ const TEXT = {
     acceptAll: "Alle akzeptieren",
     rejectAll: "Nur notwendige",
     save: "Auswahl speichern",
+    customize: "Einstellungen anpassen",
+    alwaysOn: "Immer aktiv",
     close: "Schließen",
   },
   en: {
     title: "Cookie settings",
-    intro: "We only use technically necessary storage. Optional services are loaded only after you consent. You can change your choice at any time via “Cookie settings” in the footer.",
+    intro: "We use statistics and marketing cookies (Google Analytics, Google Ads) only with your consent, to improve the website and measure the success of our ads. You can change your choice at any time via “Cookie settings” in the footer.",
     none: "This website currently uses no optional services such as analytics, marketing or external media. No cookies are set.",
-    policy: "Read the cookie policy",
+    policy: "Cookie policy",
     policyHref: "/en/cookie-policy/",
     essential: ["Necessary", "Stores your cookie choice. Always active."],
     media: ["External media", "e.g. embedded videos from third-party providers."],
@@ -42,6 +44,8 @@ const TEXT = {
     acceptAll: "Accept all",
     rejectAll: "Necessary only",
     save: "Save selection",
+    customize: "Customise settings",
+    alwaysOn: "Always on",
     close: "Close",
   },
 };
@@ -153,39 +157,58 @@ function el(tag, attrs = {}, children = []) {
   return node;
 }
 
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+// Small shield icon for the panel header (built without innerHTML)
+function shieldIcon() {
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  [["path", { d: "M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3z" }], ["path", { d: "m8.8 12.2 2.2 2.2 4.4-4.6" }]].forEach(([tag, attrs]) => {
+    const node = document.createElementNS(SVG_NS, tag);
+    Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+    svg.append(node);
+  });
+  return svg;
+}
+
 function buildPanel() {
   const tx = text();
   const categories = activeCategories();
-  const current = readConsent()?.categories || {};
+  const stored = readConsent();
+  const current = stored?.categories || {};
 
-  const heading = el("h2", { id: "consent-title", text: tx.title });
-  const intro = el("p", { text: categories.length ? tx.intro : tx.none });
-  const policy = el("p", {}, [el("a", { href: tx.policyHref, text: tx.policy })]);
+  const head = el("div", { className: "consent__head" }, [
+    el("span", { className: "consent__icon" }, [shieldIcon()]),
+    el("h2", { id: "consent-title", text: tx.title }),
+  ]);
 
-  const fieldset = el("fieldset", { className: "consent__categories" }, [
+  const intro = el("p", { className: "consent__intro" }, [
+    document.createTextNode(`${categories.length ? tx.intro : tx.none} `),
+    el("a", { href: tx.policyHref, text: tx.policy }),
+  ]);
+
+  // Categories as switches; "necessary" is always on
+  const fieldset = el("fieldset", { className: "consent__categories", id: "consent-categories" }, [
     el("legend", { className: "visually-hidden", text: tx.title }),
   ]);
 
-  const essential = el("input", { type: "checkbox", checked: "", disabled: "", id: "consent-essential" });
-  fieldset.append(
-    el("label", { className: "consent__category", for: "consent-essential" }, [
-      essential,
-      el("div", {}, [el("strong", { text: tx.essential[0] }), el("span", { text: tx.essential[1] })]),
-    ])
-  );
+  const row = (id, title, desc, input, badge) =>
+    el("label", { className: "consent__category", for: id }, [
+      el("span", { className: "consent__text" }, [el("strong", { text: title }), el("span", { text: desc })]),
+      badge || null,
+      input,
+    ]);
+
+  const essential = el("input", { type: "checkbox", role: "switch", checked: "", disabled: "", id: "consent-essential", className: "consent__switch" });
+  fieldset.append(row("consent-essential", tx.essential[0], tx.essential[1], essential, el("span", { className: "consent__badge", text: tx.alwaysOn })));
 
   categories.forEach((cat) => {
-    const input = el("input", { type: "checkbox", id: `consent-${cat}`, name: cat });
+    const input = el("input", { type: "checkbox", role: "switch", id: `consent-${cat}`, name: cat, className: "consent__switch" });
     input.checked = Boolean(current[cat]); // never pre-ticked without prior consent
-    fieldset.append(
-      el("label", { className: "consent__category", for: `consent-${cat}` }, [
-        input,
-        el("div", {}, [el("strong", { text: tx[cat][0] }), el("span", { text: tx[cat][1] })]),
-      ])
-    );
+    fieldset.append(row(`consent-${cat}`, tx[cat][0], tx[cat][1], input));
   });
-
-  const actions = el("div", { className: "consent__actions" });
 
   const choose = (mode) => {
     const result = {};
@@ -199,25 +222,47 @@ function buildPanel() {
     closePanel();
   };
 
-  if (categories.length) {
-    const accept = el("button", { type: "button", className: "btn btn--primary", text: tx.acceptAll });
-    const reject = el("button", { type: "button", className: "btn btn--primary", text: tx.rejectAll });
-    const save = el("button", { type: "button", className: "btn btn--ghost", text: tx.save });
-    accept.addEventListener("click", () => choose("all"));
-    reject.addEventListener("click", () => choose("none"));
-    save.addEventListener("click", () => choose("custom"));
-    actions.append(reject, accept, save);
-  } else {
-    const close = el("button", { type: "button", className: "btn btn--ghost", text: tx.close });
-    close.addEventListener("click", closePanel);
-    actions.append(close);
-  }
+  const actions = el("div", { className: "consent__actions" });
+  const footer = el("div", { className: "consent__footer" });
 
   const root = el(
     "section",
     { className: "consent", role: "dialog", "aria-modal": "false", "aria-labelledby": "consent-title" },
-    [heading, intro, fieldset, policy, actions]
+    [head, intro, fieldset, actions, footer]
   );
+
+  if (categories.length) {
+    // Reject and accept: same size, same weight (equally prominent)
+    const reject = el("button", { type: "button", className: "btn consent__btn consent__btn--reject", text: tx.rejectAll });
+    const accept = el("button", { type: "button", className: "btn consent__btn consent__btn--accept", text: tx.acceptAll });
+    reject.addEventListener("click", () => choose("none"));
+    accept.addEventListener("click", () => choose("all"));
+    actions.append(reject, accept);
+
+    const save = el("button", { type: "button", className: "consent__link", text: tx.save });
+    save.addEventListener("click", () => choose("custom"));
+
+    // First visit: compact view, settings on request. From the footer link: expanded.
+    const expanded = Boolean(stored);
+    const toggle = el("button", { type: "button", className: "consent__link", "aria-expanded": String(expanded), "aria-controls": "consent-categories", text: tx.customize });
+    const setExpanded = (on) => {
+      root.classList.toggle("is-expanded", on);
+      toggle.setAttribute("aria-expanded", String(on));
+      fieldset.hidden = !on;
+      toggle.hidden = on;
+      save.hidden = !on;
+    };
+    toggle.addEventListener("click", () => {
+      setExpanded(true);
+      fieldset.querySelector("input:not([disabled])")?.focus();
+    });
+    footer.append(toggle, save);
+    setExpanded(expanded);
+  } else {
+    const close = el("button", { type: "button", className: "btn consent__btn consent__btn--reject", text: tx.close });
+    close.addEventListener("click", closePanel);
+    actions.append(close);
+  }
 
   root.addEventListener("keydown", (event) => {
     // Escape only closes when a choice already exists (otherwise must choose)

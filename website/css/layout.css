@@ -28,8 +28,8 @@
 }
 
 .section--dark {
-  background: var(--c-ink);
-  color: var(--c-paper);
+  background: var(--c-night);
+  color: var(--c-light);
 }
 
 .section--dark .text-muted,
@@ -89,7 +89,7 @@
    ========================================================================== */
 
 .utility-bar {
-  background: var(--c-ink);
+  background: var(--c-night);
   color: var(--c-steel-light);
   font-size: var(--fs-xs);
 }
@@ -108,7 +108,7 @@
   display: flex;
   align-items: center;
   gap: var(--s-2);
-  color: var(--c-paper);
+  color: var(--c-light);
 }
 
 .utility-bar__note::before {
@@ -132,7 +132,7 @@
 }
 
 .utility-bar a:hover {
-  color: var(--c-paper);
+  color: var(--c-light);
   text-decoration: underline;
 }
 
@@ -150,7 +150,7 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgb(255 255 255 / 0.96);
+  background: rgb(0 0 0 / 0.88);
   backdrop-filter: saturate(1.4) blur(8px);
 }
 
@@ -347,8 +347,10 @@
 
 .header-actions {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   gap: var(--s-3);
+  white-space: nowrap;
 }
 
 /* Language selector: DE | EN */
@@ -560,20 +562,7 @@
     display: block;
   }
 
-  /* Without JavaScript the menu stays reachable as a plain, expanded list */
-  .no-js .primary-nav {
-    position: static;
-    display: block;
-    padding: 0;
-  }
-
-  .no-js .subnav {
-    display: block;
-  }
-
-  .no-js .nav-toggle {
-    display: none;
-  }
+  /* Without JavaScript: see css/nojs.css (loaded via <noscript>) */
 
   .primary-nav__list {
     flex-direction: column;
@@ -631,14 +620,14 @@
    ========================================================================== */
 
 .site-footer {
-  background: var(--c-ink);
+  background: var(--c-night);
   color: var(--c-steel-light);
   font-size: var(--fs-sm);
   border-top: 1px solid rgb(255 199 0 / 0.35);
 }
 
 .site-footer a {
-  color: var(--c-paper);
+  color: var(--c-light);
   text-decoration: none;
 }
 
@@ -673,7 +662,7 @@
 
 .site-footer__title {
   margin-bottom: var(--s-4);
-  color: var(--c-paper);
+  color: var(--c-light);
   font-family: var(--f-mono);
   font-size: var(--fs-xs);
   font-weight: 500;
@@ -714,11 +703,22 @@
   padding: 0;
   border: 0;
   background: none;
-  color: var(--c-paper);
+  color: var(--c-light);
   text-align: left;
 }
 
 .link-button:hover {
   text-decoration: underline;
   text-decoration-color: var(--c-signal);
+}
+/* Small laptops (1024–1279 px): six menu items + button need the room –
+   show the round logo without the wordmark, tighten the menu gaps */
+@media (min-width: 64em) and (max-width: 79.99em) {
+  .brand__name {
+    display: none;
+  }
+
+  .primary-nav__list {
+    gap: 0;
+  }
 }

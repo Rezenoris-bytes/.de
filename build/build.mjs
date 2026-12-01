@@ -23,7 +23,7 @@
  *
  * In the body, <!--breadcrumbs--> is replaced with the visible breadcrumb nav.
  */
-import { readFileSync, writeFileSync, readdirSync, mkdirSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync, mkdirSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ORIGIN, LOCALES, DEFAULT_LOCALE, EMAIL, PHONE } from "./site.mjs";
@@ -56,7 +56,7 @@ function parse(file) {
   for (const key of ["id", "path", "title", "description"]) {
     if (!meta[key]) throw new Error(`${file}: front matter "${key}" missing`);
   }
-  return { ...meta, body: raw.slice(m[0].length).trim(), file };
+  return { ...meta, body: raw.slice(m[0].length).trim(), file, lastmod: statSync(file).mtime.toISOString().slice(0, 10) };
 }
 
 const pages = [];
@@ -151,13 +151,7 @@ function renderNav(L, current) {
             const ext = sub.external ? ' rel="noopener"' : "";
             const icon = sub.external ? EXTERNAL_ARROW : ROW_ARROW;
             if (rich) {
-              // Sub-pages of this service as small links under the row (site.mjs: children)
-              const kids = sub.children?.length
-                ? `<ul class="subnav__children" role="list">${sub.children
-                    .map((c) => `<li><a href="${c.href}"${isActive(c.href, current) ? ' aria-current="page"' : ""}>${text(c.label)}</a></li>`)
-                    .join("")}</ul>`
-                : "";
-              return `<li${kids ? ' class="has-children"' : ""}><a class="subnav__link subnav__link--rich" href="${sub.href}"${ext}${cur}>${NAV_ICONS[sub.icon] || ""}<span class="subnav__text"><span class="subnav__title"><span>${text(sub.label)}</span>${icon}</span><span class="subnav__desc">${text(sub.desc)}</span></span></a>${kids}</li>`;
+              return `<li><a class="subnav__link subnav__link--rich" href="${sub.href}"${ext}${cur}>${NAV_ICONS[sub.icon] || ""}<span class="subnav__text"><span class="subnav__title"><span>${text(sub.label)}</span>${icon}</span><span class="subnav__desc">${text(sub.desc)}</span></span></a></li>`;
             }
             return `<li><a class="subnav__link" href="${sub.href}"${ext}${cur}><span>${text(sub.label)}</span>${icon}</a></li>`;
           })
@@ -176,7 +170,10 @@ function renderNav(L, current) {
       }
       const ext = item.external ? ` rel="noopener"` : "";
       const cur = isActive(item.href, current) ? ' aria-current="page"' : "";
-      return `<li class="primary-nav__item"><a class="primary-nav__link" href="${item.href}"${ext}${cur}>${text(item.label)}${item.external ? EXTERNAL : ""}</a></li>`;
+      // Promoted services (site.mjs: promo) get a small yellow marker
+      const promo = item.promo ? " primary-nav__item--promo" : "";
+      const dot = item.promo ? '<span class="promo-dot" aria-hidden="true"></span>' : "";
+      return `<li class="primary-nav__item${promo}"><a class="primary-nav__link" href="${item.href}"${ext}${cur}>${dot}${text(item.label)}${item.external ? EXTERNAL : ""}</a></li>`;
     })
     .join("\n          ");
 
@@ -221,8 +218,79 @@ function renderBreadcrumbs(page, L) {
         </nav>`;
 }
 
+/* Organization: the same entity on every indexable page, so search and
+   answer engines can tie each page to the company. Facts come from site.mjs
+   and the company page only. */
+const ORGANIZATION = {
+  "@type": "Organization",
+  "@id": `${ORIGIN}/#organization`,
+  name: "Laser Experts",
+  alternateName: "Laser Experts India LLP",
+  url: `${ORIGIN}/`,
+  logo: `${ORIGIN}/assets/logos/laser-experts-logo.png`,
+  foundingDate: "2017",
+  email: EMAIL,
+  telephone: PHONE.href.replace("tel:", ""),
+  knowsAbout: [
+    "CO2 laser cutting machine service",
+    "Fiber laser source repair",
+    "CO2-to-fiber laser retrofit",
+    "Laser cutting head repair",
+    "Laser chiller service",
+    "IPG, MAX and Raycus fiber laser sources",
+    "FANUC laser oscillator and turbo blower remanufacturing",
+  ],
+  areaServed: [
+    { "@type": "Country", name: "Germany" },
+    { "@type": "Country", name: "India" },
+    { "@type": "Country", name: "United Arab Emirates" },
+  ],
+  contactPoint: [
+    {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      email: EMAIL,
+      telephone: PHONE.href.replace("tel:", ""),
+      availableLanguage: ["English", "German"],
+    },
+  ],
+  sameAs: [
+    "https://www.laserxprts.com/",
+    "https://www.linkedin.com/company/laserexpertsindia-com/",
+    "https://www.youtube.com/@laserexperts-servicefirst1778",
+  ],
+};
+
+const stripTags = (h) =>
+  h.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+
+// FAQPage from the visible <details><summary>question</summary>answer</details>
+// items inside .faq blocks – the markup always matches what visitors see
+function faqFromBody(body) {
+  const items = [];
+  const start = body.indexOf('class="faq');
+  if (start < 0) return items;
+  for (const m of body.slice(start).matchAll(/<details>\s*<summary>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/g)) {
+    const q = stripTags(m[1]);
+    const a = stripTags(m[2]);
+    if (q && a && !items.some((it) => it.name === q)) {
+      items.push({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } });
+    }
+  }
+  return items;
+}
+
+function altLocales(page) {
+  const group = byId.get(page.id) || {};
+  return Object.entries(LOCALES)
+    .filter(([code]) => code !== page.locale && group[code])
+    .map(([, l]) => `\n  <meta property="og:locale:alternate" content="${l.ogLocale}">`)
+    .join("");
+}
+
 function renderSchema(page, L) {
   const graph = [];
+  if (!page.noindex) graph.push(ORGANIZATION);
   if (page.service) {
     graph.push({
       "@type": "Service",
@@ -230,6 +298,7 @@ function renderSchema(page, L) {
       serviceType: page.service.serviceType,
       description: page.service.description,
       provider: { "@id": `${ORIGIN}/#organization` },
+      areaServed: { "@type": "Country", name: "Germany" },
       url: ORIGIN + page.path,
       inLanguage: L.hreflang,
     });
@@ -242,8 +311,11 @@ function renderSchema(page, L) {
       itemListElement: crumbs.map(([name, href], i) => ({ "@type": "ListItem", position: i + 1, name, item: ORIGIN + href })),
     });
   }
+  const faq = faqFromBody(page.body);
+  if (faq.length && !page.noindex) graph.push({ "@type": "FAQPage", mainEntity: faq, inLanguage: L.hreflang });
   const extra = page.schema ? (Array.isArray(page.schema) ? page.schema : [page.schema]) : [];
-  graph.push(...extra);
+  // The Organization is added above for every page; skip a duplicate from front matter
+  graph.push(...extra.filter((n) => n["@type"] !== "Organization"));
   if (!graph.length) return "";
   const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 2).replace(/</g, "\\u003c");
   return `\n  <script type="application/ld+json">\n${json}\n  </script>`;
@@ -265,7 +337,7 @@ function renderFooter(L) {
     <div class="container">
       <div class="site-footer__grid">
         <div class="site-footer__brand">
-          <img src="/assets/logos/laser-experts-logo.png" alt="Laser Experts" width="200" height="200" loading="lazy">
+          <img src="/assets/logos/laser-experts-logo-160.png" alt="Laser Experts" width="160" height="160" loading="lazy">
           <p>${text(L.footer.about)}</p>
           <ul class="site-footer__list site-footer__contact" role="list">
             <li><a href="mailto:${EMAIL}">${EMAIL}</a></li>
@@ -319,7 +391,10 @@ function renderPage(page) {
   <meta property="og:description" content="${esc(page.description)}">
   <meta property="og:url" content="${canonical}">
   <meta property="og:image" content="${ORIGIN + og}">
+  <meta property="og:image:alt" content="${esc(page.title)}">${altLocales(page)}
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${esc(page.title)}">
+  <meta name="twitter:description" content="${esc(page.description)}">
 
   <meta name="theme-color" content="#0e0f11">
   <link rel="icon" href="/assets/logos/favicon.ico" sizes="any">
@@ -332,6 +407,7 @@ ${page.preload ? `\n  <link rel="preload" as="image" href="${page.preload}" fetc
   <link rel="stylesheet" href="/css/components.css">
   <link rel="stylesheet" href="/css/utilities.css">
   <link rel="stylesheet" href="/css/responsive.css">
+  <noscript><link rel="stylesheet" href="/css/nojs.css"></noscript>
   <!-- PRE-LAUNCH: remove draft.css before go-live -->
   <link rel="stylesheet" href="/css/draft.css">
 
@@ -341,21 +417,10 @@ ${page.preload ? `\n  <link rel="preload" as="image" href="${page.preload}" fetc
   <!-- Generated by build/build.mjs from ${page.file.slice(ROOT.length + 1).replace(/\\/g, "/")} — edit the content file, not this file. -->
   <a class="skip-link" href="#main">${text(L.skip)}</a>
 
-  <div class="utility-bar">
-    <div class="container utility-bar__inner">
-      <p class="utility-bar__note"><span data-claim="C15">${text(L.utility.note)}</span></p>
-      <ul class="utility-bar__links" role="list">
-        <li><a href="mailto:${EMAIL}">${EMAIL}</a></li>
-        ${L.utility.links.map((l) => `<li><a href="${l.href}">${text(l.label)}</a></li>`).join("\n        ")}
-      </ul>
-      ${renderLangSwitch(page, L)}
-    </div>
-  </div>
-
   <header class="site-header">
     <div class="container site-header__inner">
       <a class="brand" href="${page.locale === DEFAULT_LOCALE ? "/" : `/${page.locale}/`}" aria-label="${esc(L.homeLabel)}">
-        <img src="/assets/logos/laser-experts-logo.png" alt="" width="200" height="200"><span class="brand__name">Laser Experts</span>
+        <img src="/assets/logos/laser-experts-logo-160.png" alt="" width="160" height="160"><span class="brand__name">Laser Experts</span>
       </a>
 
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" data-nav-toggle>
@@ -375,6 +440,10 @@ ${page.preload ? `\n  <link rel="preload" as="image" href="${page.preload}" fetc
   <main id="main"${page.mainClass ? ` class="${page.mainClass}"` : ""}>
 ${body}
   </main>
+  <div class="quick-contact" role="group" aria-label="${page.locale === "de" ? "Schnellkontakt" : "Quick contact"}">
+    <a class="quick-contact__call" href="${PHONE.href}" aria-label="${page.locale === "de" ? "Jetzt anrufen" : "Call now"}: ${PHONE.label}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="quick-contact__tip" aria-hidden="true">${page.locale === "de" ? "Jetzt anrufen" : "Call now"} · ${PHONE.label}</span></a>
+    <a class="quick-contact__wa" href="https://wa.me/4915126077155?text=${encodeURIComponent(page.locale === "de" ? "Hallo Laser Experts, ich habe eine Frage zu meiner Laseranlage." : "Hello Laser Experts, I have a question about my laser machine.")}" target="_blank" rel="noopener" aria-label="${page.locale === "de" ? "Per WhatsApp schreiben" : "Chat on WhatsApp"}"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.4 5.1 5.2-1.4A9.9 9.9 0 1 0 12.04 2zm0 18.1c-1.5 0-3-.4-4.3-1.2l-.3-.2-3.1.8.8-3-.2-.3a8.2 8.2 0 1 1 7.1 3.9zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.7-1.2-1.4-1.4-1.7-.1-.2 0-.4.1-.5l.4-.4.3-.4.1-.4-.1-.4-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg><span class="quick-contact__tip" aria-hidden="true">WhatsApp</span></a>
+  </div>
 ${cta ? `\n  <div class="mobile-cta" data-mobile-cta>\n    <a class="btn btn--primary" href="${cta.href}">${text(cta.label)}</a>\n  </div>\n` : ""}
   ${renderFooter(L)}
 </body>
@@ -400,7 +469,7 @@ const entries = pages
       .map(([code, g]) => `    <xhtml:link rel="alternate" hreflang="${LOCALES[code].hreflang}" href="${ORIGIN + g.path}"/>`)
       .concat(`    <xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN + (group[DEFAULT_LOCALE] || p).path}"/>`)
       .join("\n");
-    return `  <url>\n    <loc>${ORIGIN + p.path}</loc>\n${alts}\n  </url>`;
+    return `  <url>\n    <loc>${ORIGIN + p.path}</loc>\n    <lastmod>${p.lastmod}</lastmod>\n${alts}\n  </url>`;
   });
 
 writeFileSync(
@@ -413,5 +482,35 @@ ${entries.join("\n")}
 </urlset>
 `
 );
+
+// llms.txt – plain-text site summary for AI assistants / answer engines
+// (https://llmstxt.org). Built from page titles and descriptions only.
+{
+  const list = (locale) =>
+    pages
+      .filter((p) => p.locale === locale && !p.noindex)
+      .sort((a, b) => a.path.localeCompare(b.path))
+      .map((p) => `- [${p.title.replace(/ \| Laser Experts$/, "")}](${ORIGIN + p.path}): ${p.description}`)
+      .join("\n");
+  writeFileSync(
+    join(OUT, "llms.txt"),
+    `# Laser Experts
+
+> Independent service company for industrial CO2 and fiber laser cutting machines: repair, maintenance, CO2-to-fiber retrofits, fiber laser source repair (IPG, MAX, Raycus and others), cutting head and chiller service, remanufacturing and spare parts. Founded 2017 in Hosur, India; this website serves customers in Germany.
+
+- Contact: ${EMAIL}, ${PHONE.label}
+- Languages: German (default, ${ORIGIN}/) and English (${ORIGIN}/en/)
+- Manufacturer names describe technical compatibility only; Laser Experts is not an authorised partner of the manufacturers named.
+
+## Pages (English)
+
+${list("en")}
+
+## Seiten (Deutsch)
+
+${list("de")}
+`
+  );
+}
 
 console.log(`Built ${pages.length} pages (${Object.keys(LOCALES).map((l) => `${l}: ${pages.filter((p) => p.locale === l).length}`).join(", ")}) + sitemap.xml`);

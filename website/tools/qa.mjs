@@ -13,7 +13,7 @@ import { join, relative, sep } from "node:path";
 import { execFileSync } from "node:child_process";
 
 const ROOT = process.cwd();
-const ORIGIN = "https://TARGET-DOMAIN.de";
+const ORIGIN = "https://laserexprts.de";
 const errors = [];
 const warnings = [];
 const err = (file, msg) => errors.push(`${file}: ${msg}`);

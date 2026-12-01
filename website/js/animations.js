@@ -98,3 +98,48 @@ export function initAnimations() {
     }
   });
 }
+
+/**
+ * Home "What we do": every few seconds one random card turns by itself and
+ * shows its photo, then turns back. Pauses while a card is hovered, while the
+ * list is off screen and while the tab is hidden. Off with reduced motion.
+ */
+export function initAutoFlip() {
+  const list = document.querySelector(".svc-list");
+  const cards = list ? Array.from(list.querySelectorAll(".svc-card")) : [];
+  if (cards.length < 2 || !motionAllowed()) return;
+
+  const SHOW = 2600;
+  const EVERY = 4200;
+  let onScreen = false;
+  let hovering = false;
+  let last = -1;
+  let timer = 0;
+
+  const flipOne = () => {
+    if (onScreen && !hovering && !document.hidden) {
+      let i;
+      do i = Math.floor(Math.random() * cards.length);
+      while (i === last);
+      last = i;
+      const card = cards[i];
+      card.classList.add("is-auto");
+      window.setTimeout(() => card.classList.remove("is-auto"), SHOW);
+    }
+    timer = window.setTimeout(flipOne, EVERY);
+  };
+
+  list.addEventListener("pointerenter", () => {
+    hovering = true;
+    cards.forEach((c) => c.classList.remove("is-auto"));
+  });
+  list.addEventListener("pointerleave", () => {
+    hovering = false;
+  });
+
+  new IntersectionObserver(([entry]) => {
+    onScreen = entry.isIntersecting;
+  }, { threshold: 0.25 }).observe(list);
+
+  timer = window.setTimeout(flipOne, 1800);
+}

@@ -84,7 +84,7 @@ Status: all **unverified** as of 2026-09-29. "Tag" = present in the prototype HT
 | C12 | "OEM-quality" service/spares | many pages | S | Definition + evidence | Omitted | – |
 | C13 | "Authorized"/"Certified" diagnostics for IPG/MAX/Raycus | source pages meta | A | Written OEM authorisation | Explicit **non-authorisation disclaimer** used instead | – |
 | C14 | Founded 2017 | about | F | Company registration | Keep after verification | ✔ |
-| C15 | EuroBLECH 2026, Hannover, Hall 12, Stand 26 | home popup | F | Exhibitor listing / contract | Keep in utility bar after verification; remove after 23 Oct 2026 | ✔ |
+| C15 | EuroBLECH 2026, Hannover, Hall 12, Stand 26 | home popup | F | Exhibitor listing / contract | Popup only (top bar removed); remove after 23 Oct 2026. Popup uses the official EuroBLECH logo (`assets/logos/euroblech.png`, low-res, from client screenshot) and artwork cropped from a EuroBLECH visual (`assets/images/euroblech-art.jpg`) — confirm exhibitor usage rights and get the logo file from the exhibitor media kit | ✔ |
 | C16 | 2-year LEI source warranty | retrofit page | P | Warranty terms for DE customers | FAQ says "defined in quote" | ✔ |
 | C17 | Response within 2 hours, certified engineer assigned | process section | P | SLA | Omitted | – |
 | C18 | Supported brands/platforms lists | several | A/F | Per brand: job evidence (photos, invoices) | Shown with disclaimer; remove any brand without evidence | ✔ |
@@ -333,6 +333,17 @@ Brand colour changed to **#FFC700** (client instruction).
 | C51 | "Emergency service 24/7", "24-hour response", "pan-India coverage", "certified engineers" | old contactus.html (hero) | Service terms for Germany, certification proof | NOT used on the new site |
 | C52 | Topic contacts: Naveen Kumar (service), Manikandan (repair), Abinaya (sales) with e-mail and phone | old contactus.html | Confirm the roles are current and that all three agree to being named on the German site | Shown, tagged |
 | C53 | Office addresses Chennai, Coimbatore, Pune, Delhi NCR (Gurugram); remote support Bengaluru / Hyderabad | old contactus.html | Confirm the offices are current | Shown, tagged |
+| C54 | "98 % first-time fix rate" (laser source repair) | laserexpertz.com/fiber-repair | Internal repair statistics (period, number of sources, definition of "first-time fix") | Shown, tagged |
+| C55 | "6-month warranty on repairs" (laser source repair) | laserexpertz.com/fiber-repair | Written warranty terms for customers in Germany (must match C16 / quote wording) | Shown, tagged |
+| C56 | Retrofit projects AMADA FO MII 3015 NT (CO2 to fiber) and BLM LT120 with Rofin CO2; photos from the client's flyers (O:/info/9.pdf, 12.pdf) | client flyers | Confirm both projects are completed retrofits by Laser Experts and that the customers agree to the photos being shown | Shown, tagged |
+| C57 | "60+ engineers" (company hero, facts, why-us) | laserexpertz.com/about ("60+ Professional Engineers"); flyer 8.pdf says "65+ service experts" | Current headcount – pick one number for all pages | Shown, tagged |
+| C58 | "100 hours of training per person per year" | laserexpertz.com/about | Training records / plan | Shown, tagged |
+| C59 | Founder biographies (Prabakaran: CNC maintenance 2007, FANUC India field engineer; Namesh Balakumar: FANUC India repair engineer 2010) and the 2017–2026 timeline (8,000 sq ft Hosur HQ 2022, Coimbatore 2023, UAE LLC 2025, Chennai & Pune 2026) | laserexpertz.com/about | Confirm dates and sizes; Namesh Balakumar agrees to being named. NOTE: the old timeline said UAE 2022, flyer 7.pdf says 2024, the about page says 2025 – the new page uses 2025 | Shown, tagged |
+| C60 | "Patent filed for CO2-to-fiber laser retrofit" (2024) | laserexpertz.com/about | Application number / filing receipt | Shown, tagged |
+| C61 | Customers in India, UAE, Malaysia, Indonesia, Turkey, USA | laserexpertz.com/about ("Global presence") | Confirm the list is current | Shown, tagged |
+| C62 | Team section: "65+ team members", "6.2 years average experience", "95 % engineering degrees"; leader details (Prabakaran 20+ yrs, Harisha 10+ yrs, highlights incl. "patent registrations for the retrofit", GST compliance, zero delay, 100 % factory compliance); five team members with role, department, joining year, specialty, fun fact, favourite tool; photos aman-kumar.jpg, prasanna.jpg and team-group.jpg from laserexpertz.com/team | laserexpertz.com/team | Confirm figures (65+ vs 60+ in C57), roles and years; every person shown (incl. those in the group photo) agrees to appear on the German site | Shown, tagged |
+| C63 | Germany contact: Dinesh Rajendran, Machine Tool Specialist – 22+ years international experience (industrial automation, PLC/CNC software, drive systems, commissioning, remote diagnostics), degree in Mechatronics Engineering, management qualifications; photo dinesh-rajendran.jpg | client (chat, 30 Sep 2026) | MISSING before launch: city/region in Germany, e-mail, phone, languages (shown as placeholders); his consent to being named and pictured | Shown, tagged, placeholders |
+| C64 | TRUMPF CO2-to-fiber retrofit (TruFlow 6000 resonator): fiber source and chiller installed, control cabinet adapted to existing Siemens drives and AS-i safety, cutting tests; photos/video from client WhatsApp export (Oct 2026), shown on retrofit page, gallery and home carousel | client media | Confirm project facts and wording, machine model (TruLaser type), that it is completed, and the customer's consent to photos/video | Shown, tagged |
 
 Also carried over and still unverified: C19 cleanroom lab (class-100 claim on old site), C26 "50-point" audit, C29 refrigerant work (EU F-gas certification).
 
@@ -372,3 +383,26 @@ Added 2026-09-29 at the client's request. Files in `website/assets/logos/brands/
 | GW, Ospri, BOCI, Tanaka | No verifiable official logo found — shown as name tiles |
 
 **Legal check required before launch:** showing third-party logos (not only names) can suggest an official partnership (§ 14 MarkenG, § 5 UWG). The fineprint disclaimer under the section remains; legal should confirm that logo use for compatibility information is acceptable, or the logos should be replaced with name tiles.
+
+
+## Fiber laser source & retrofit pages (content source)
+
+Rebuilt from the client's flyers (`O:/info/1-4.pdf`, `9.pdf`, `12.pdf`) and the client's own site laserexpertz.com (`/fiber-repair`, `/retrofit`).
+Deliberately **not** used: prices from `/retrofit` ("From $2,450" etc.), "500+ certified engineers", "48 countries", "15K+ service calls/year", "4.9/5 rating" (contradict the flyer's "65+ service experts" and are unverified), "48h emergency response" (no service terms for Germany yet, see C51), and power ranges such as "6–20 kW" / "30 kW max".
+Photos cropped from the flyers: `source-repair-max.jpg`, `source-repair-ipg.jpg`, `source-repair-raycus.jpg`, `source-repair-before-after.jpg`, `retrofit-amada-fo-mi-3015.jpg`, `retrofit-blm-lt120.jpg`, `retrofit-blm-cutting.jpg`. Higher-resolution originals should be requested for the source-repair photos (cropped from flyer artwork, ~1280 px).
+
+
+## Company page (About content)
+
+Rebuilt from laserexpertz.com/about: history and founders, focus areas (9), Service First / Quality / Systematic approach, why-us (6), timeline 2017–2026, vision & mission with ZUES / 2030 / 10,000+.
+Deliberately **not** used: superlatives without proof – "First in India" (AMADA/LVD CO2 service, 2018), "World's first AMADA CO2 into fiber retrofit" (2021), "only team in the world…", "one and only team…" (risky under German unfair-competition law); the "Freelancer & others" campaign text; the stats "20+ years experience, 10+ countries, 10K+ clients, 1M+ parts supplied" (contradict the 2017 founding and C01); "24–48 h response / pan-India service" (see C51). If proof exists, the superlatives can be added back with a source.
+
+Team page (laserexpertz.com/team) – deliberately **not** used: "creator of India's fiber laser ecosystem", "country's first CO2-to-fiber retrofits" (superlatives), "2000+ projects", "18 patents filed" (contradicts "patent filed" / "2 patent registrations"), "12 industries", "15+ countries", industry-award badges and the stock Unsplash images. Harisha's title on the team page is "CFO – Chief Future Officer"; the site keeps "Director" until confirmed.
+
+
+## Google Analytics 4 (G-C1R761SEKX) – added 1 Oct 2026
+
+- Loaded only after consent to "Statistik/Statistics" (js/analytics.js, registered in data/consent-config.js, consent version 2 → every visitor is asked again).
+- CSP extended (website/.htaccess and tools/serve.mjs): script-src https://www.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; img-src https://*.google-analytics.com https://www.googletagmanager.com.
+- Privacy policy section 6a and cookie policy updated (provider, cookies _ga / _ga_C1R761SEKX, legal basis §25(1) TDDDG + Art. 6(1)(a) GDPR, DPF transfer, withdrawal).
+- BEFORE LAUNCH: data processing terms accepted in the GA account; IP/data retention set in the GA property and entered in the privacy policy (placeholder); Google signals and ad personalisation off; legal review of the new texts.

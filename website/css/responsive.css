@@ -86,3 +86,1089 @@
     font-size: 0.8em;
   }
 }
+
+
+/* ==========================================================================
+   Design system (site-wide audit, Oct 2026)
+   One scale for headings, buttons, radii, labels and text widths, applied
+   to every page. Values come from the tokens in variables.css.
+   ========================================================================== */
+
+/* Header: 72px desktop, 64px on phones */
+@media (max-width: 47.99em) {
+  :root {
+    --header-h: 4rem;
+  }
+}
+
+/* Headings: tight but not cramped */
+h2 {
+  line-height: 1.12;
+}
+
+h3 {
+  line-height: 1.25;
+}
+
+/* Eyebrow labels: uppercase mono with open tracking */
+.kicker,
+.section-label,
+.fair-card__label {
+  letter-spacing: 0.16em;
+}
+
+/* Buttons: three sizes, one shape */
+.btn {
+  min-height: 3rem;              /* 48px */
+  padding-inline: var(--s-5);    /* 24px */
+  border-radius: var(--radius-btn);
+  font-size: 0.9375rem;          /* 15px */
+}
+
+.btn--sm {
+  min-height: 2.75rem;           /* 44px – header */
+  padding-inline: var(--s-4);
+  font-size: 0.875rem;
+}
+
+.btn--lg,
+.fair-card__cta {
+  min-height: 3.25rem;           /* 52px – hero and key CTAs */
+  padding-inline: 1.75rem;
+  font-size: 1rem;
+}
+
+@media (max-width: 47.99em) {
+  .btn--lg,
+  .fair-card__cta {
+    min-height: 3rem;
+  }
+}
+
+/* Corners: 16px cards, 24px hero card */
+.hero--card {
+  --card-radius: var(--radius-lg);
+}
+
+:is(.fix-card, .gain-card, .feat-row__item, .member, .brand-card, .philo-card, .fit-card,
+  .tl-card, .vm-card, .leader, .person, .location, .psteps__card, .offer-card, .aside-card,
+  .contact-card, .de-contact, .bento__tile, .pstage__media, .team-banner, .showcase__media img,
+  .focus__media, .frame, .case-slide) {
+  border-radius: var(--radius-card);
+}
+
+/* Text widths: intros and leads stay readable, card text never runs long */
+.lead,
+.section-head p,
+.page-hero .lead,
+.hero__lead {
+  max-width: 40rem;
+}
+
+:is(.fix-card, .gain-card, .member, .philo-card, .tl-card, .person, .location, .why-grid__item) p {
+  max-width: 28rem;
+}
+
+.prose p,
+.prose li {
+  max-width: 44rem;
+}
+
+/* Inner-page photo banners: same card as the home hero – container width,
+   24px corners, gap under the header – with a controlled height. The text
+   starts at a fixed inset from the card's left edge (it used to be a centred
+   54rem block, so it never lined up with the sections below). */
+.page-hero--image {
+  --banner-gap: var(--s-3);
+  display: grid;
+  align-items: center;
+  width: min(100% - 2 * var(--gutter), var(--container));
+  min-height: clamp(22rem, 52vh, 34rem);
+  margin: var(--banner-gap) auto 0;
+  padding-block: var(--s-7);
+  border-radius: var(--radius-card);
+  clip-path: inset(0 round var(--radius-card));
+}
+
+.page-hero--image .page-hero__inner {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding-inline: clamp(1.25rem, 0.5rem + 3.5vw, 4rem);
+}
+
+.page-hero--image .page-hero__inner > * {
+  max-width: 46rem;
+}
+
+.page-hero--image .page-hero__inner > .lead {
+  max-width: 38rem;
+}
+
+@media (min-width: 48em) {
+  .page-hero--image {
+    --banner-gap: var(--s-5);
+    padding-block: var(--s-8);
+    border-radius: var(--radius-lg);
+    clip-path: inset(0 round var(--radius-lg));
+  }
+}
+
+/* Long timeline (company page, 9 milestones): the stagger restarts for every
+   row of three and uses short steps, so a row is fully shown within ~0.3s
+   (it used to wait up to 8 × 380ms ≈ 3s for the last card). */
+.tl--long {
+  --tl-step: 150ms;
+}
+
+.tl--long .tl-item:nth-child(3n + 1) { --tl-delay: 0ms; }
+.tl--long .tl-item:nth-child(3n + 2) { --tl-delay: var(--tl-step); }
+.tl--long .tl-item:nth-child(3n) { --tl-delay: calc(var(--tl-step) * 2); }
+
+@media (max-width: 63.99em) {
+  /* One or two columns: every card simply appears as it scrolls in */
+  .tl--long .tl-item:nth-child(n) { --tl-delay: 0ms; }
+}
+
+/* ==========================================================================
+   Cookie panel (js/consent.js) – redesigned: rounded card bottom-left on
+   desktop (no accent stripe), bottom sheet on phones; compact first view with two equal
+   buttons, categories as switches on request.
+   ========================================================================== */
+
+.consent {
+  left: var(--s-3);
+  right: var(--s-3);
+  bottom: var(--s-3);
+  display: grid;
+  gap: var(--s-4);
+  width: auto;
+  max-width: 26rem;
+  max-height: calc(100vh - 1.5rem);
+  padding: var(--s-5);
+  border: 1px solid var(--c-line);
+  border-top: 1px solid var(--c-line);
+  border-radius: var(--radius-card);
+  background: #0d0d0d;
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.03);
+  animation: consent-in 0.35s var(--ease-out);
+}
+
+@keyframes consent-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (min-width: 48em) {
+  .consent {
+    left: var(--s-5);
+    right: auto;
+    bottom: var(--s-5);
+  }
+}
+
+.consent.is-expanded {
+  max-width: 28rem;
+}
+
+.consent__head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+
+.consent__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.6rem;
+  background: var(--c-signal-soft);
+  color: var(--c-signal);
+}
+
+.consent__icon svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.consent h2 {
+  margin: 0;
+  font-size: var(--fs-md);
+  line-height: 1.2;
+}
+
+.consent .consent__intro {
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  color: var(--c-steel);
+}
+
+.consent .consent__intro a {
+  color: var(--c-ink);
+  text-decoration-color: rgb(255 199 0 / 0.6);
+  text-underline-offset: 0.2em;
+}
+
+/* Categories: text left, switch right */
+.consent__categories {
+  gap: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--c-line);
+  border-radius: 0.75rem;
+}
+
+.consent__categories[hidden] {
+  display: none;
+}
+
+.consent__category {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border: 0;
+  cursor: pointer;
+}
+
+.consent__category + .consent__category {
+  border-top: 1px solid var(--c-line);
+}
+
+.consent__text {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.consent__text strong {
+  font-size: var(--fs-sm);
+}
+
+.consent__category .consent__text span {
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+  color: var(--c-steel);
+}
+
+.consent__badge {
+  font-family: var(--f-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-steel);
+}
+
+/* Switch built from the checkbox itself */
+.consent__category input.consent__switch {
+  appearance: none;
+  position: relative;
+  flex: none;
+  width: 2.5rem;
+  height: 1.4rem;
+  margin: 0;
+  border-radius: 999px;
+  background: #2a2a2a;
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease-out);
+}
+
+.consent__category input.consent__switch::before {
+  content: "";
+  position: absolute;
+  top: 0.2rem;
+  left: 0.2rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: #8a8a8a;
+  transition: transform var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out);
+}
+
+.consent__category input.consent__switch:checked {
+  background: var(--c-signal);
+}
+
+.consent__category input.consent__switch:checked::before {
+  background: var(--c-on-accent);
+  transform: translateX(1.1rem);
+}
+
+.consent__category input.consent__switch:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.consent__category input.consent__switch:focus-visible {
+  outline: 2px solid var(--c-signal);
+  outline-offset: 2px;
+}
+
+/* Two equal choice buttons */
+.consent__actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-2);
+  margin: 0;
+}
+
+.consent__actions .consent__btn {
+  width: 100%;
+  min-height: 2.75rem;
+  padding-inline: var(--s-3);
+  border: 0;
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+
+.consent__btn--reject {
+  background: var(--c-ink);
+  color: var(--c-on-accent);
+}
+
+.consent__btn--reject:hover {
+  background: #ffffff;
+}
+
+.consent__btn--accept {
+  background: var(--c-signal);
+  color: var(--c-on-accent);
+}
+
+.consent__btn--accept:hover {
+  background: var(--c-signal-strong);
+}
+
+.consent__btn:focus-visible {
+  outline: 2px solid var(--c-signal);
+  outline-offset: 3px;
+}
+
+.consent__footer {
+  display: flex;
+  justify-content: center;
+  margin-top: calc(-1 * var(--s-2));
+}
+
+.consent__link {
+  padding: var(--s-1) var(--s-2);
+  border: 0;
+  background: none;
+  color: var(--c-steel);
+  font: inherit;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.25);
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.consent__link:hover {
+  color: var(--c-ink);
+}
+
+.consent__link[hidden] {
+  display: none;
+}
+
+/* Phones: bottom sheet */
+@media (max-width: 29.99em) {
+  .consent {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    max-width: none;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
+    padding: var(--s-5) var(--s-4) calc(var(--s-4) + env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .consent {
+    animation: none;
+  }
+}
+
+/* The title receives focus programmatically for screen readers; it is not interactive, so no focus box */
+.consent h2:focus,
+.consent h2:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Placeholders ("to be provided"): dark text on the light marker so they are readable */
+.todo {
+  color: #1c1600;
+  outline-color: #b38f00;
+}
+
+/* Contact form: privacy checkbox drawn to match the site */
+.checkbox {
+  grid-template-columns: 1.375rem minmax(0, 1fr);
+  align-items: start;
+}
+
+.checkbox input[type="checkbox"] {
+  appearance: none;
+  min-height: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  margin: 0.1rem 0 0;
+  border: 1.5px solid #6b6b6b;
+  border-radius: 6px;
+  background: var(--c-paper);
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+}
+
+.checkbox input[type="checkbox"]::after {
+  content: "";
+  width: 0.35rem;
+  height: 0.7rem;
+  margin-top: -0.15rem;
+  border: solid var(--c-on-accent);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg) scale(0);
+  transition: transform var(--t-fast) var(--ease-out);
+}
+
+.checkbox input[type="checkbox"]:hover {
+  border-color: var(--c-signal);
+}
+
+.checkbox input[type="checkbox"]:checked {
+  border-color: var(--c-signal);
+  background: var(--c-signal);
+}
+
+.checkbox input[type="checkbox"]:checked::after {
+  transform: rotate(45deg) scale(1);
+}
+
+.checkbox input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--c-signal);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+.checkbox input[type="checkbox"][aria-invalid="true"],
+.checkbox input[type="checkbox"]:user-invalid {
+  border-color: var(--c-error);
+}
+
+.checkbox label {
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.form-de-contact a {
+  color: var(--c-signal);
+  font-weight: 600;
+}
+
+/* Germany contact card: smaller and calmer */
+.de-contact {
+  max-width: 58rem;
+}
+
+@media (min-width: 48em) {
+  .de-contact {
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  }
+}
+
+.de-contact__photo {
+  max-height: 22rem;
+}
+
+@media (min-width: 48em) {
+  .de-contact__photo {
+    max-height: none;
+  }
+}
+
+.de-contact__body {
+  gap: var(--s-2);
+  padding: var(--s-5) var(--s-6);
+}
+
+.de-contact__name {
+  font-size: var(--fs-xl);
+}
+
+.de-contact__bio {
+  font-size: var(--fs-sm);
+}
+
+.de-contact__edu {
+  font-size: var(--fs-xs);
+}
+
+.de-contact .leader__tags {
+  margin-top: var(--s-1);
+}
+
+.de-contact__lines {
+  margin-top: var(--s-1);
+  padding-top: var(--s-3);
+}
+
+.de-contact .btn-row {
+  margin-top: var(--s-2);
+}
+
+/* TRUMPF retrofit: video + three detail photos */
+.showcase__media--trumpf {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.showcase__video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-card);
+  background: #000000;
+  object-fit: cover;
+}
+
+.showcase__thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-3);
+}
+
+.showcase__thumbs img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 0.75rem;
+  object-fit: cover;
+}
+
+.showcase__media--solo {
+  max-width: 56rem;
+  margin-bottom: var(--s-6);
+}
+
+/* ==========================================================================
+   FAQ page: sticky topic list left, grouped accordions right, CTA band
+   ========================================================================== */
+
+.faq-layout {
+  display: grid;
+  gap: var(--s-7);
+}
+
+.faq-nav__title {
+  margin-bottom: var(--s-3);
+  font-family: var(--f-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--c-steel);
+}
+
+.faq-nav ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.faq-nav a {
+  display: inline-block;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid var(--c-line);
+  border-radius: 999px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--c-ink);
+  text-decoration: none;
+  transition: border-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+
+.faq-nav a:hover {
+  border-color: var(--c-signal);
+  color: var(--c-signal);
+}
+
+.faq-groups {
+  display: grid;
+  gap: var(--s-8);
+}
+
+.faq-group {
+  scroll-margin-top: calc(var(--header-h) + var(--s-5));
+}
+
+.faq-group h2 {
+  margin-bottom: var(--s-4);
+  font-size: var(--fs-lg);
+}
+
+.faq-group .faq {
+  border-top: 1px solid var(--c-signal);
+}
+
+.faq-group .faq summary {
+  padding-block: var(--s-4);
+  font-size: var(--fs-base);
+  line-height: 1.35;
+}
+
+.faq-group .faq summary:hover {
+  color: var(--c-signal);
+}
+
+.faq-group .faq details > div {
+  padding-bottom: var(--s-4);
+}
+
+.faq-group .faq p {
+  font-size: var(--fs-sm);
+  line-height: 1.65;
+}
+
+.faq-group .faq a {
+  color: var(--c-ink);
+  text-decoration-color: rgb(255 199 0 / 0.6);
+  text-underline-offset: 0.2em;
+}
+
+.faq-cta {
+  display: grid;
+  gap: var(--s-5);
+  align-items: center;
+}
+
+@media (min-width: 64em) {
+  .faq-layout {
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+    gap: var(--s-8);
+  }
+
+  .faq-nav {
+    position: sticky;
+    top: calc(var(--header-h) + var(--s-6));
+    align-self: start;
+  }
+
+  .faq-nav ol {
+    display: grid;
+    gap: 0;
+    border-left: 1px solid var(--c-line);
+  }
+
+  .faq-nav a {
+    display: block;
+    padding: var(--s-2) var(--s-4);
+    border: 0;
+    border-left: 2px solid transparent;
+    border-radius: 0;
+    margin-left: -1px;
+    color: var(--c-steel);
+  }
+
+  .faq-nav a:hover {
+    border-left-color: var(--c-signal);
+  }
+
+  .faq-groups {
+    max-width: 52rem;
+  }
+
+  .faq-cta {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+/* Home: compact FAQ teaser – intro left, five question links right */
+.faq-teaser {
+  display: grid;
+  gap: var(--s-6);
+  align-items: start;
+}
+
+.faq-teaser__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--c-signal);
+}
+
+.faq-teaser__list li {
+  border-bottom: 1px solid var(--c-line);
+}
+
+.faq-teaser__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: var(--s-4) 0;
+  font-family: var(--f-display);
+  font-size: var(--fs-base);
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--c-ink);
+  text-decoration: none;
+  transition: color var(--t-fast) var(--ease-out);
+}
+
+.faq-teaser__link svg {
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  color: var(--c-steel);
+  transition: transform var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+
+.faq-teaser__link:hover {
+  color: var(--c-signal);
+}
+
+.faq-teaser__link:hover svg {
+  color: var(--c-signal);
+  transform: translateX(4px);
+}
+
+.faq-teaser .text-link {
+  justify-self: start;
+}
+
+@media (min-width: 64em) {
+  .faq-teaser {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--s-8);
+  }
+}
+
+/* FAQ page: deep-linked question lands below the sticky header */
+.faq details[id] {
+  scroll-margin-top: calc(var(--header-h) + var(--s-5));
+}
+
+/* Quick contact: floating WhatsApp + "Call now" (every page, bottom right).
+   On phones it sits above the sticky enquiry button. */
+.quick-contact {
+  position: fixed;
+  right: var(--s-4);
+  bottom: var(--s-4);
+  z-index: 95;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.quick-contact a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  height: 3.25rem;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.45);
+  transition: transform var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
+}
+
+.quick-contact a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgb(0 0 0 / 0.55);
+}
+
+.quick-contact__wa {
+  width: 3.25rem;
+  background: #25d366;
+  color: #ffffff;
+}
+
+.quick-contact__wa svg {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+.quick-contact__call {
+  padding-inline: 1.15rem 1.35rem;
+  background: var(--c-signal);
+  color: var(--c-on-accent);
+  font-size: 0.9375rem;
+}
+
+.quick-contact__call svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.quick-contact a:focus-visible {
+  outline: 2px solid var(--c-ink);
+  outline-offset: 3px;
+}
+
+@media (max-width: 47.99em) {
+  .quick-contact {
+    right: var(--s-3);
+    bottom: calc(var(--s-3) + 3.75rem);
+  }
+
+  .quick-contact a {
+    height: 3rem;
+  }
+
+  .quick-contact__wa {
+    width: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quick-contact a {
+    transition: none;
+  }
+}
+
+/* EuroBLECH popup: contact row + WhatsApp button next to the main CTA */
+.fair-card__contact dd a {
+  color: var(--c-ink);
+  text-decoration: none;
+}
+
+.fair-card__contact dd a:hover {
+  color: var(--c-signal);
+}
+
+.fair-card__actions {
+  align-items: center;
+}
+
+.fair-card__wa {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background: #25d366;
+  color: #ffffff;
+  transition: transform var(--t-fast) var(--ease-out);
+}
+
+.fair-card__wa svg {
+  width: 1.55rem;
+  height: 1.55rem;
+}
+
+.fair-card__wa:hover {
+  transform: translateY(-2px);
+}
+
+.fair-card__wa:focus-visible {
+  outline: 2px solid var(--c-signal);
+  outline-offset: 3px;
+}
+
+@media (max-width: 47.99em) {
+  .fair-card__wa {
+    width: 3rem;
+    height: 3rem;
+  }
+}
+
+/* Popup actions: event link on its own line, CTA with WhatsApp right beside it */
+.fair-card__actions,
+.fair-dialog .fair-card__actions {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  justify-content: start;
+  align-items: center;
+  gap: var(--s-4) var(--s-3);
+}
+
+.fair-card__actions .fair-card__site {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+/* Quick contact, refined: two equal round buttons stacked at the bottom
+   right (call on top, WhatsApp below), thin ring, soft shadow, tooltip
+   labels on hover/focus, gentle fade-in. Overrides the first version. */
+.quick-contact {
+  right: var(--s-5);
+  bottom: var(--s-5);
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.625rem;
+  animation: quick-contact-in 0.5s var(--ease-out) 0.8s both;
+}
+
+@keyframes quick-contact-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+.quick-contact a,
+.quick-contact__call,
+.quick-contact__wa {
+  position: relative;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14), 0 8px 22px rgb(0 0 0 / 0.5);
+}
+
+.quick-contact a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.22), 0 12px 28px rgb(0 0 0 / 0.55);
+}
+
+.quick-contact__call svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.quick-contact__wa svg {
+  width: 1.45rem;
+  height: 1.45rem;
+}
+
+/* Tooltip label to the left of the button */
+.quick-contact__tip {
+  position: absolute;
+  right: calc(100% + 0.625rem);
+  top: 50%;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--c-line);
+  border-radius: 0.5rem;
+  background: #111111;
+  color: var(--c-ink);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(6px, -50%);
+  transition: opacity var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+}
+
+.quick-contact a:hover .quick-contact__tip,
+.quick-contact a:focus-visible .quick-contact__tip {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+/* Hero video toggle moves to the bottom-left so it never meets the buttons */
+.hero--card .hero__video-toggle {
+  right: auto;
+  left: var(--s-5);
+}
+
+@media (max-width: 47.99em) {
+  .quick-contact {
+    right: var(--s-3);
+    bottom: calc(var(--s-3) + 3.75rem);
+    gap: 0.5rem;
+  }
+
+  .quick-contact a,
+  .quick-contact__call,
+  .quick-contact__wa {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  /* No hover on touch: no tooltips */
+  .quick-contact__tip {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quick-contact {
+    animation: none;
+  }
+
+  .quick-contact__tip {
+    transition: none;
+  }
+}
+
+/* Popup WhatsApp button: same size and ring as the floating buttons */
+.fair-card__wa {
+  width: 3rem;
+  height: 3rem;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.14), 0 6px 18px rgb(0 0 0 / 0.4);
+}
+
+.fair-card__wa svg {
+  width: 1.45rem;
+  height: 1.45rem;
+}
+
+/* While the trade-fair popup is open, the floating buttons step back */
+body:has(.fair-dialog[open]) .quick-contact {
+  visibility: hidden;
+}
+
+/* Popup WhatsApp button: rounded square matching the CTA beside it */
+.fair-card__actions .fair-card__wa {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: var(--radius-btn);
+}
+
+@media (max-width: 47.99em) {
+  .fair-card__actions .fair-card__wa {
+    width: 3rem;
+    height: 3rem;
+  }
+}
+
+/* Germany contact card on phones/tablets: photo spans the full card width */
+@media (max-width: 47.99em) {
+  .de-contact__photo {
+    width: 100%;
+    max-height: none;
+    aspect-ratio: 4 / 3;
+  }
+
+  .de-contact__photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 15%;
+  }
+
+  .de-contact__body {
+    padding: var(--s-5) var(--s-4);
+  }
+}
+
+/* Form: every control exactly as wide as the form; tighter card on small phones */
+.field,
+.field input,
+.field select,
+.field textarea {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 23.99em) {
+  .contact-card {
+    padding: var(--s-4);
+  }
+}
